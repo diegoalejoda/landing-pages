@@ -1,0 +1,9 @@
+# Secrets / credentials
+.mcp.json
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store

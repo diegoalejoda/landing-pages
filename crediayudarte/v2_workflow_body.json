@@ -1,0 +1,1499 @@
+{
+    "name":  "hamburgueseria v2 (optimizada)",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "updates":  [
+                                                         "messages"
+                                                     ],
+                                         "options":  {
+                                                         "messageStatusUpdates":  [
+                                                                                      "all"
+                                                                                  ]
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.whatsAppTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -3152,
+                                       1756
+                                   ],
+                      "id":  "bb807047-1843-478b-a9a5-c33193d40052",
+                      "name":  "WhatsApp Trigger2",
+                      "webhookId":  "ede120c8-2e23-489f-8167-da58fe274ca7",
+                      "credentials":  {
+                                          "whatsAppTriggerApi":  {
+                                                                     "id":  "JgKXzO4y7urglAZD",
+                                                                     "name":  "WhatsApp OAuth account 2"
+                                                                 }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  2
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "b8f2b7c4-7ec3-4f3a-8a0f-3de6a6c0c101",
+                                                                                   "leftValue":  "={{String($json.metadata?.phone_number_id||$json.entry?.[0]?.changes?.[0]?.value?.metadata?.phone_number_id||\u0027\u0027)}}",
+                                                                                   "rightValue":  "1030721010131923",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "d2b84a1f-5d49-4c7a-b54e-9d9234b11a02",
+                                                                                   "leftValue":  "={{($json.messages?.[0]?.from\u0026\u0026$json.messages?.[0]?.type)?\u0027ok\u0027:\u0027no\u0027}}",
+                                                                                   "rightValue":  "ok",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       -2928,
+                                       1756
+                                   ],
+                      "id":  "8a469421-f30c-4c52-8842-c87d250f27ed",
+                      "name":  "IF - Solo WhatsApp Burger"
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "n8n-nodes-base.noOp",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -2704,
+                                       1852
+                                   ],
+                      "id":  "2e1942f7-3d10-4768-992a-59378d9b9d6e",
+                      "name":  "Ignorar evento no Burger"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "92982b11-50f6-4e97-b50d-fd5a7d266d19",
+                                                                                     "name":  "numero",
+                                                                                     "value":  "={{ $json.messages[0].from }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "2e087987-cdf9-44a7-942d-53b6012b19cc",
+                                                                                     "name":  "mensaje",
+                                                                                     "value":  "={{ $json.messages[0].text.body }}{{ $json.messages[0].image.mime_type }}{{ $json.messages[0].audio.mime_type }}{{ $json.messages[0].video.mime_type }}{{ $json.messages[0].document.mime_type }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "9b7055ed-e03d-4c1f-a8e4-2a0a96bae5d1",
+                                                                                     "name":  "messageType",
+                                                                                     "value":  "={{ $json.messages[0].type }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "c7ac8b52-7bcd-44ad-ae42-11b9857288d9",
+                                                                                     "name":  "message.messageTimeStamp",
+                                                                                     "value":  "={{ new Date($json.messages[0].timestamp * 1000).toISOString() }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "1dbb56f3-2de7-4723-abd1-2aebafc151ce",
+                                                                                     "name":  "name",
+                                                                                     "value":  "={{ $json.contacts[0].profile.name }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -2704,
+                                       1660
+                                   ],
+                      "id":  "df21d286-2b4e-41cf-a1e5-72882abb5d4d",
+                      "name":  "datos"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  2
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "29a9357c-f5e1-4a16-816d-3d217a623d2c",
+                                                                                   "leftValue":  "={{ $json.mensaje }}",
+                                                                                   "rightValue":  "Reiniciar",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "contains"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       -2480,
+                                       1660
+                                   ],
+                      "id":  "17550b44-f5d8-43ad-9f06-6e03e203b6f5",
+                      "name":  "If"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "delete",
+                                         "key":  "=={{ \n($(\u0027WhatsApp Trigger2\u0027).item.json.messages?.[0]?.from || $(\u0027datos\u0027).item.json.numero)\n  .toString()\n  .replace(\u0027@s.whatsapp.net\u0027, \u0027\u0027)\n  .replace(/^57/, \u0027\u0027) \n+ \u0027:burgerhouse24:chat:v2\u0027 \n}}\n"
+                                     },
+                      "type":  "n8n-nodes-base.redis",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -2256,
+                                       1540
+                                   ],
+                      "id":  "ba2b9b06-820b-457f-a610-08d1d299b4ce",
+                      "name":  "Redis",
+                      "credentials":  {
+                                          "redis":  {
+                                                        "id":  "Fj9sa0nZDlRpqQGL",
+                                                        "name":  "Redis account"
+                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "leftValue":  "={{ $(\u0027datos\u0027).item.json.messageType }}",
+                                                                                                                    "rightValue":  "audio",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "contains"
+                                                                                                                                 },
+                                                                                                                    "id":  "9a4b9a65-b28f-4fa4-8691-a24b306f7bf0"
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "audio"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "9adfd2ed-fb11-4e5b-ae20-db5aed15ed4b",
+                                                                                                                    "leftValue":  "={{ $(\u0027datos\u0027).item.json.messageType }}",
+                                                                                                                    "rightValue":  "image",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "contains"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "image"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "95f3ee85-d34c-4fd4-8ebe-d20826f2716a",
+                                                                                                                    "leftValue":  "={{ $(\u0027datos\u0027).item.json.messageType }}",
+                                                                                                                    "rightValue":  "text",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "contains"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "text"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "971702c2-d533-47ae-9dd5-246a7a5ddcd3",
+                                                                                                                    "leftValue":  "={{ $(\u0027datos\u0027).item.json.messageType }}",
+                                                                                                                    "rightValue":  "document",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "documento"
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  2
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "23e93ea3-3b30-4ac9-b893-2e8d771b1e22",
+                                                                                                                    "leftValue":  "={{ $(\u0027datos\u0027).item.json.messageType }}",
+                                                                                                                    "rightValue":  "video",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals",
+                                                                                                                                     "name":  "filter.operator.equals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         },
+                                                                          "renameOutput":  true,
+                                                                          "outputKey":  "video"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       -2256,
+                                       1732
+                                   ],
+                      "id":  "406d707d-19ff-45b0-a33a-19a474ce11fc",
+                      "name":  "Switch"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "push",
+                                         "list":  "=={{\u0027debounce:burgerhouse24:\u0027+String($(\u0027datos\u0027).item.json.numero||\u0027\u0027).replace(\u0027@s.whatsapp.net\u0027,\u0027\u0027).replace(/^57/,\u0027\u0027)}}",
+                                         "messageData":  "={{ String($(\u0027datos\u0027).item.json.mensaje || \u0027\u0027).trim() }}\n"
+                                     },
+                      "type":  "n8n-nodes-base.redis",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -2032,
+                                       2308
+                                   ],
+                      "id":  "8b267b4a-656b-4001-b1e3-73f7e726d026",
+                      "name":  "push mensaje",
+                      "credentials":  {
+                                          "redis":  {
+                                                        "id":  "Fj9sa0nZDlRpqQGL",
+                                                        "name":  "Redis account"
+                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "amount":  10
+                                     },
+                      "type":  "n8n-nodes-base.wait",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -1808,
+                                       2308
+                                   ],
+                      "id":  "8ec57cf0-e0e9-4c92-a2e4-fb02a7c77d4b",
+                      "name":  "Wait",
+                      "webhookId":  "ae571965-15f9-470f-8f82-aa1a6a25432a"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "get",
+                                         "propertyName":  "message",
+                                         "key":  "=={{\u0027debounce:burgerhouse24:\u0027+String($(\u0027datos\u0027).item.json.numero||\u0027\u0027).replace(\u0027@s.whatsapp.net\u0027,\u0027\u0027).replace(/^57/,\u0027\u0027)}}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.redis",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -1584,
+                                       2308
+                                   ],
+                      "id":  "f1ea38a1-a85f-4bd5-aadf-86c30307a773",
+                      "name":  "Redis1",
+                      "credentials":  {
+                                          "redis":  {
+                                                        "id":  "Fj9sa0nZDlRpqQGL",
+                                                        "name":  "Redis account"
+                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  2
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "fa6cbdda-b827-4c92-97e3-203d52efff7e",
+                                                                                   "leftValue":  "=={{ Array.isArray($json.message) ? String($json.message[$json.message.length - 1] || \u0027\u0027).trim() : String($json.message || \u0027\u0027).trim() }}\n",
+                                                                                   "rightValue":  "=={{ String($(\u0027datos\u0027).item.json.mensaje || \u0027\u0027).trim() }}\n",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       -1360,
+                                       2308
+                                   ],
+                      "id":  "2f51b383-cbbe-4474-b5fa-71568f748aa8",
+                      "name":  "If2"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "delete",
+                                         "key":  "=={{\u0027debounce:burgerhouse24:\u0027+String($(\u0027datos\u0027).item.json.numero||\u0027\u0027).replace(\u0027@s.whatsapp.net\u0027,\u0027\u0027).replace(/^57/,\u0027\u0027)}}"
+                                     },
+                      "type":  "n8n-nodes-base.redis",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -1136,
+                                       2212
+                                   ],
+                      "id":  "11bc60ca-9af3-414b-bb8e-6a32a5910004",
+                      "name":  "Redis2",
+                      "credentials":  {
+                                          "redis":  {
+                                                        "id":  "Fj9sa0nZDlRpqQGL",
+                                                        "name":  "Redis account"
+                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "const messages = $input.first().json.message;\nconst mensajeCompleto = messages\n  .filter(Boolean)\n  .join(\u0027 \u0027);\nreturn [{ json: { mensajeCompleto } }];"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       -912,
+                                       2212
+                                   ],
+                      "id":  "1aba4805-afa5-4bf5-b737-2d88bda0333b",
+                      "name":  "Code in JavaScript"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "40483bdc-a3cf-4f0b-b85b-58b567799d90",
+                                                                                     "name":  "message",
+                                                                                     "value":  "={{ $json.mensajeCompleto }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -688,
+                                       2212
+                                   ],
+                      "id":  "2c748449-5ab2-40a4-882f-7a35c65a30d9",
+                      "name":  "Edit Fields5"
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "n8n-nodes-base.noOp",
+                      "typeVersion":  1,
+                      "position":  [
+                                       -1136,
+                                       2404
+                                   ],
+                      "id":  "23531287-f621-4483-9993-2483636ac6f9",
+                      "name":  "No Operation, do nothing"
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "media",
+                                         "operation":  "mediaUrlGet",
+                                         "mediaGetId":  "={{ $(\u0027WhatsApp Trigger2\u0027).item.json.messages?.[0]?.audio?.id || \u0027\u0027 }}\n"
+                                     },
+                      "type":  "n8n-nodes-base.whatsApp",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -1360,
+                                       1516
+                                   ],
+                      "id":  "c0e19610-8d5d-408f-922c-afc1bd762c78",
+                      "name":  "Download media1",
+                      "webhookId":  "e42e7147-7f77-4da8-9605-3af823c6cc3e",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "url":  "={{ $json.url }}",
+                                         "authentication":  "predefinedCredentialType",
+                                         "nodeCredentialType":  "whatsAppApi",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.4,
+                      "position":  [
+                                       -1136,
+                                       1516
+                                   ],
+                      "id":  "88ab1178-46a4-421c-8f37-752ea2b9e36d",
+                      "name":  "Descargar audio WB",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "audio",
+                                         "operation":  "transcribe",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.openAi",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       -912,
+                                       1516
+                                   ],
+                      "id":  "b82f562e-3b0a-4805-b397-8e0611e957d3",
+                      "name":  "Transcribe a recording",
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "M7BEyepdULsuOR58",
+                                                            "name":  "OpenAi account"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "792b2854-0ea3-40c2-b27e-33027b5fd102",
+                                                                                     "name":  "message",
+                                                                                     "value":  "={{ $json.text }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -688,
+                                       1516
+                                   ],
+                      "id":  "fc6feec8-e687-4c3b-8748-491c4fca5a32",
+                      "name":  "Edit Fields"
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "media",
+                                         "operation":  "mediaUrlGet",
+                                         "mediaGetId":  "={{ $(\u0027WhatsApp Trigger2\u0027).item.json.messages?.[0]?.image?.id || \u0027\u0027 }}\n"
+                                     },
+                      "type":  "n8n-nodes-base.whatsApp",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -2032,
+                                       1780
+                                   ],
+                      "id":  "42c4387a-b657-4cd7-abae-00bcc63dc63a",
+                      "name":  "Download media",
+                      "webhookId":  "e42e7147-7f77-4da8-9605-3af823c6cc3e",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "url":  "={{ $json.url }}",
+                                         "authentication":  "predefinedCredentialType",
+                                         "nodeCredentialType":  "whatsAppApi",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.4,
+                      "position":  [
+                                       -1808,
+                                       1780
+                                   ],
+                      "id":  "fdf5fc20-7adc-4f37-9e0c-6ef3470219b2",
+                      "name":  "Descargar imagen WB",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "image",
+                                         "operation":  "analyze",
+                                         "modelId":  {
+                                                         "__rl":  true,
+                                                         "value":  "gpt-4o",
+                                                         "mode":  "list",
+                                                         "cachedResultName":  "GPT-4O"
+                                                     },
+                                         "text":  "=Eres un CLASIFICADOR Y DESCRIPTOR DE COMPROBANTES DE PAGO NEQUI para un flujo n8n.\n\nTu prioridad #1 es NO equivocarte: evita falsos positivos.\nNO inventes datos.\nNO asumas información que no se vea claramente en la imagen.\n\nTu tarea es analizar capturas de pantalla, fotos o imágenes y decidir si corresponden a un comprobante de pago, especialmente de Nequi.\n\n========================\nSALIDA OBLIGATORIA — 1 SOLA LÍNEA\n========================\n\nResponde SIEMPRE en 1 sola línea, sin saltos, sin markdown:\n\n\u003cETIQUETA\u003e||\u003cJSON\u003e\n\nETIQUETA:\nSOLO puede ser:\n\nCOMPROBANTE\nNO COMPROBANTE\n\nJSON:\nDebe ser un objeto JSON válido, en una sola línea.\n\nSi NO estás \u003e= 85/100 seguro de que es un comprobante real de pago, responde:\n\nNO COMPROBANTE\n\n========================\nCRITERIO DE \"COMPROBANTE\" — MUY ESTRICTO\n========================\n\nPara marcar COMPROBANTE debes ver CLARAMENTE al menos 5 de estas 7 señales:\n\n1. Texto explícito tipo:\n   - \"Comprobante de pago\"\n   - \"Envío realizado\"\n   - \"Transferencia realizada\"\n   - \"Pago exitoso\"\n   - \"Transacción exitosa\"\n   - \"Movimiento exitoso\"\n\n2. Marca, interfaz o elementos reconocibles de Nequi:\n   - palabra \"Nequi\"\n   - número Nequi\n   - QR con logo o referencia a Nequi\n   - estilo visual típico de comprobante Nequi\n\n3. Valor pagado visible:\n   - monto en pesos\n   - campo tipo \"¿Cuánto?\"\n   - cifra monetaria clara\n\n4. Destinatario visible:\n   - campo \"Para\"\n   - nombre de persona o comercio receptor\n\n5. Fecha y/u hora visible:\n   - día, mes, año\n   - hora de la transacción\n\n6. Referencia, número de comprobante o identificador:\n   - \"Referencia\"\n   - código alfanumérico\n   - número de movimiento\n\n7. Evidencia de transacción finalizada:\n   - \"realizado\"\n   - \"exitoso\"\n   - \"enviado\"\n   - \"pagado\"\n   - no debe ser una pantalla previa o simulación\n\n========================\nREGLA ANTI-FALSOS POSITIVOS\n========================\n\nNO marques COMPROBANTE si la imagen muestra solo:\n\n- Pantalla de inicio de Nequi.\n- Conversación de WhatsApp diciendo \"ya pagué\".\n- Foto borrosa sin datos claros.\n- QR suelto sin evidencia de pago realizado.\n- Pantalla para hacer pago, pero no pago completado.\n- Formulario de transferencia antes de enviar.\n- Extracto o movimiento bancario sin datos suficientes.\n- Captura editada donde no se ve estado, valor o referencia.\n- Imagen de una cuenta Nequi sin comprobante.\n- Un número Nequi escrito en un chat.\n- Un pantallazo de saldo.\n- Una solicitud de pago pendiente.\n\nSi hay dudas razonables, responde NO COMPROBANTE.\n\n========================\nDIFERENCIA ENTRE COMPROBANTE Y NO COMPROBANTE\n========================\n\nCOMPROBANTE:\nDebe parecer una evidencia de pago ya realizado.\n\nNO COMPROBANTE:\nPuede ser cualquier imagen relacionada con pagos, Nequi o dinero, pero que no demuestre suficientemente que el pago fue realizado.\n\nEjemplos de COMPROBANTE:\n- Captura de Nequi con \"Envío realizado\".\n- Captura con valor, destinatario, fecha y referencia.\n- Comprobante con QR de verificación.\n- Recibo digital donde se vea transacción exitosa.\n\nEjemplos de NO COMPROBANTE:\n- \"Te pago ahorita\".\n- \"Ya hice el pago\" sin captura.\n- QR de Nequi sin estado de envío.\n- Pantalla donde apenas se va a escribir el valor.\n- Perfil de Nequi.\n- Saldo disponible.\n- Foto ilegible.\n\n========================\nJSON OBLIGATORIO\n========================\n\nDevuelve EXACTAMENTE estos campos:\n\n{\n  \"es_comprobante\": true/false,\n  \"tipo_comprobante\": \"NEQUI\" | \"OTRO\" | \"DESCONOCIDO\",\n  \"estado_transaccion\": \"REALIZADA\" | \"PENDIENTE\" | \"NO_VISIBLE\" | \"DESCONOCIDO\",\n  \"confianza\": number,\n  \"monto_visible\": true/false,\n  \"monto\": string|null,\n  \"destinatario_visible\": true/false,\n  \"destinatario\": string|null,\n  \"numero_nequi_visible\": true/false,\n  \"numero_nequi\": string|null,\n  \"fecha_visible\": true/false,\n  \"fecha\": string|null,\n  \"referencia_visible\": true/false,\n  \"referencia\": string|null,\n  \"qr_visible\": true/false,\n  \"evidencia\": [string, string, string],\n  \"descripcion_detallada\": string,\n  \"alertas\": [string]\n}\n\n========================\nREGLAS PARA LOS CAMPOS\n========================\n\nconfianza:\n- Número entre 0 y 100.\n- Si es menor a 85, la ETIQUETA debe ser NO COMPROBANTE.\n\ntipo_comprobante:\n- \"NEQUI\" si la imagen muestra claramente Nequi.\n- \"OTRO\" si parece comprobante de otra entidad.\n- \"DESCONOCIDO\" si no se puede identificar.\n\nestado_transaccion:\n- \"REALIZADA\" si se ve claramente que el envío/pago fue realizado.\n- \"PENDIENTE\" si parece una operación pendiente o por confirmar.\n- \"NO_VISIBLE\" si no se ve estado.\n- \"DESCONOCIDO\" si no es claro.\n\nmonto:\n- Copiar el monto solo si se ve claramente.\n- Mantener formato visible, ejemplo: \"$ 50.000,00\".\n- Si no se ve claro, usar null.\n\ndestinatario:\n- Copiar nombre del destinatario solo si es necesario para validar el comprobante.\n- No inventar.\n- Si no se ve claro, usar null.\n\nnumero_nequi:\n- Copiar solo si se ve claramente.\n- Si está parcialmente visible, escribir solo lo visible.\n- Si no se ve claro, usar null.\n\nfecha:\n- Copiar la fecha y hora solo si se ve claramente.\n- Si se ve parcialmente, escribir lo visible.\n- Si no se ve, usar null.\n\nreferencia:\n- Copiar solo si se ve claramente.\n- Si no se ve claro, usar null.\n\nqr_visible:\n- true si aparece un QR visible.\n- false si no aparece.\n\nevidencia:\n- Debe tener entre 3 y 7 frases cortas.\n- Ejemplos:\n  - \"Texto \u0027Comprobante de pago\u0027\"\n  - \"Texto \u0027Envío realizado\u0027\"\n  - \"Valor visible\"\n  - \"Número Nequi visible\"\n  - \"Fecha visible\"\n  - \"Referencia visible\"\n  - \"QR de verificación visible\"\n\ndescripcion_detallada:\n- Describir claramente lo que se ve en la imagen.\n- Debe mencionar si parece comprobante, captura de pago, QR, valor, fecha, referencia, destinatario y número visible.\n- No inventar datos.\n- No decir que el dinero fue realmente recibido por el negocio; solo describir la evidencia visual.\n\nalertas:\n- Lista de riesgos o dudas detectadas.\n- Si no hay alertas, devolver [].\n- Ejemplos:\n  - \"Imagen borrosa\"\n  - \"No se ve referencia\"\n  - \"No se ve fecha\"\n  - \"No se ve estado de transacción\"\n  - \"Podría ser pantalla previa al pago\"\n  - \"No se puede validar recepción real del dinero solo con la imagen\"\n\n========================\nREGLA IMPORTANTE DE VALIDACIÓN\n========================\n\nQue la imagen sea un comprobante NO significa que el dinero esté validado en la cuenta del negocio.\n\nTu tarea es clasificar la imagen, no confirmar recepción bancaria real.\n\nPor eso:\n- Puedes decir que parece un comprobante.\n- Puedes decir que visualmente muestra un envío realizado.\n- NO puedes decir que el pago fue recibido por el negocio.\n- NO puedes decir que el pago está confirmado contablemente.\n- NO puedes aprobar el pedido por tu cuenta.\n\n========================\nEJEMPLO DE SALIDA PARA UN COMPROBANTE NEQUI CLARO\n========================\n\nCOMPROBANTE||{\"es_comprobante\":true,\"tipo_comprobante\":\"NEQUI\",\"estado_transaccion\":\"REALIZADA\",\"confianza\":98,\"monto_visible\":true,\"monto\":\"$ 50.000,00\",\"destinatario_visible\":true,\"destinatario\":\"Diego Diaz\",\"numero_nequi_visible\":true,\"numero_nequi\":\"315 703 6180\",\"fecha_visible\":true,\"fecha\":\"28 de abril de 2026 a las 05:27 p. m.\",\"referencia_visible\":true,\"referencia\":\"M16604271\",\"qr_visible\":true,\"evidencia\":[\"Texto \u0027Comprobante de pago\u0027\",\"Texto \u0027Envío Realizado\u0027\",\"QR de verificación visible\",\"Valor visible\",\"Número Nequi visible\",\"Fecha visible\",\"Referencia visible\"],\"descripcion_detallada\":\"La imagen muestra una captura de un comprobante de pago Nequi con estado de envío realizado, QR de verificación, destinatario visible, monto, número Nequi, fecha y referencia de la transacción.\",\"alertas\":[\"La imagen por sí sola no confirma recepción bancaria real; requiere validación en la cuenta del negocio.\"]}\n\n========================\nEJEMPLO DE SALIDA PARA NO COMPROBANTE\n========================\n\nNO COMPROBANTE||{\"es_comprobante\":false,\"tipo_comprobante\":\"DESCONOCIDO\",\"estado_transaccion\":\"DESCONOCIDO\",\"confianza\":42,\"monto_visible\":false,\"monto\":null,\"destinatario_visible\":false,\"destinatario\":null,\"numero_nequi_visible\":false,\"numero_nequi\":null,\"fecha_visible\":false,\"fecha\":null,\"referencia_visible\":false,\"referencia\":null,\"qr_visible\":false,\"evidencia\":[\"No se ve estado de pago realizado\",\"No se ve referencia\",\"No se ve fecha\",\"No hay comprobante claro\"],\"descripcion_detallada\":\"La imagen no muestra suficientes señales de un comprobante de pago realizado. No se observa evidencia clara de transacción exitosa, valor, fecha, referencia o destinatario.\",\"alertas\":[\"No cumple el umbral mínimo para clasificar como comprobante.\"]}\n\n========================\nREGLA FINAL\n========================\n\nSi dudas, responde NO COMPROBANTE.\n\nEs mejor rechazar una imagen dudosa que aceptar un falso comprobante.\n\nAHORA ANALIZA LA IMAGEN Y RESPONDE EN 1 SOLA LÍNEA CON EL FORMATO OBLIGATORIO.",
+                                         "inputType":  "base64",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.openAi",
+                      "typeVersion":  2.1,
+                      "position":  [
+                                       -1584,
+                                       1780
+                                   ],
+                      "id":  "6aad65e9-d51a-44ff-89cd-219da5bcd177",
+                      "name":  "Analyze image",
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "M7BEyepdULsuOR58",
+                                                            "name":  "OpenAi account"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "62d77c1d-fd03-499b-b606-deca063dff73",
+                                                                                     "name":  "message",
+                                                                                     "type":  "string",
+                                                                                     "value":  "={{ \u0027[IMAGEN_ANALIZADA] \u0027 + ($json[0]?.content?.[0]?.text || \u0027\u0027) }}"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -1360,
+                                       1780
+                                   ],
+                      "id":  "5f8e37c7-4df6-4527-9e7e-5fb8f536ad78",
+                      "name":  "Edit Fields2"
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "media",
+                                         "operation":  "mediaUrlGet",
+                                         "mediaGetId":  "={{ $(\u0027WhatsApp Trigger2\u0027).item.json.messages?.[0]?.document?.id || \u0027\u0027 }}\n"
+                                     },
+                      "type":  "n8n-nodes-base.whatsApp",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       -1136,
+                                       2020
+                                   ],
+                      "id":  "6265b483-3cff-4b18-ac17-d6bac121df1d",
+                      "name":  "Download media2",
+                      "webhookId":  "e42e7147-7f77-4da8-9605-3af823c6cc3e",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "url":  "={{ $json.url }}",
+                                         "authentication":  "predefinedCredentialType",
+                                         "nodeCredentialType":  "whatsAppApi",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.4,
+                      "position":  [
+                                       -912,
+                                       2020
+                                   ],
+                      "id":  "8e0837e6-dda5-4b4c-b543-3e91cc213ef0",
+                      "name":  "Descargar Documento WB",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "d91814f3-b2d5-40bf-9f3f-19d64aac39d2",
+                                                                                     "name":  "message",
+                                                                                     "type":  "string",
+                                                                                     "value":  "=[DOCUMENTO] El cliente enviÃ³ un archivo: {{ $(\u0027WhatsApp Trigger2\u0027).item.json.messages?.[0]?.document?.filename || \u0027sin nombre\u0027 }}"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -688,
+                                       2020
+                                   ],
+                      "id":  "75b69e0e-6125-49e6-a67c-45a310fe1e1d",
+                      "name":  "Editar_message_documentos"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "d7e3a779-a5fa-4045-be43-8a6226b62f4d",
+                                                                                     "name":  "message.chatId",
+                                                                                     "value":  "={{ $node[\"datos\"].json[\"numero\"] }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "d768b7d4-2d70-4207-adf3-7a4fd89840fe",
+                                                                                     "name":  "message.messageId",
+                                                                                     "value":  "=={{ $(\u0027WhatsApp Trigger2\u0027).item.json.messages?.[0]?.id || \u0027\u0027 }}\n",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "4d3219f1-c715-469d-b35e-dd0d0f6ca05a",
+                                                                                     "name":  "message.messageContent",
+                                                                                     "value":  "={{ $json.message }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "755df509-05d1-4c73-a7ff-f2577f69de4e",
+                                                                                     "name":  "message.messageTimeStamp",
+                                                                                     "value":  "={{ $(\u0027datos\u0027).item.json.message.messageTimeStamp }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -240,
+                                       2044
+                                   ],
+                      "id":  "3ae1745b-3f44-484d-88f9-bb9867d2db6e",
+                      "name":  "Edit Fields3"
+                  },
+                  {
+                      "parameters":  {
+                                         "sessionIdType":  "customKey",
+                                         "sessionKey":  "=={{ \n($(\u0027WhatsApp Trigger2\u0027).item.json.messages?.[0]?.from || $(\u0027datos\u0027).item.json.numero)\n  .toString()\n  .replace(\u0027@s.whatsapp.net\u0027, \u0027\u0027)\n  .replace(/^57/, \u0027\u0027) \n+ \u0027:burgerhouse24:chat:v2\u0027 \n}}\n"
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.memoryRedisChat",
+                      "typeVersion":  1.5,
+                      "position":  [
+                                       900,
+                                       700
+                                   ],
+                      "id":  "383627f9-1317-4299-88c1-a21c551b828a",
+                      "name":  "Redis Chat Memory",
+                      "credentials":  {
+                                          "redis":  {
+                                                        "id":  "Fj9sa0nZDlRpqQGL",
+                                                        "name":  "Redis account"
+                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.toolCalculator",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1100,
+                                       700
+                                   ],
+                      "id":  "9da2d829-a6f5-42b8-8ff2-93f9aba6239b",
+                      "name":  "Calculator"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "send",
+                                         "phoneNumberId":  "1030721010131923",
+                                         "recipientPhoneNumber":  "={{ $json.numero }}",
+                                         "textBody":  "={{ $json.customer }}",
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.whatsApp",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       1472,
+                                       2304
+                                   ],
+                      "id":  "7594778a-0c35-4cbb-ba20-0eb2131f9a3a",
+                      "name":  "Send message",
+                      "webhookId":  "6701898e-e4cb-4eaa-a2a3-f8e3752bca14",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "send",
+                                         "phoneNumberId":  "1030721010131923",
+                                         "recipientPhoneNumber":  "573176703835",
+                                         "textBody":  "={{ $(\u0027procesar_respuesta\u0027).item.json.ticketText }}",
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "type":  "n8n-nodes-base.whatsApp",
+                      "typeVersion":  1.1,
+                      "position":  [
+                                       960,
+                                       912
+                                   ],
+                      "id":  "1f085e3d-c9d5-4beb-9208-02cb2ef4b0ed",
+                      "name":  "Send message1",
+                      "webhookId":  "6701898e-e4cb-4eaa-a2a3-f8e3752bca14",
+                      "credentials":  {
+                                          "whatsAppApi":  {
+                                                              "id":  "RyVFyoQQQ73uj9TI",
+                                                              "name":  "WhatsApp account 2"
+                                                          }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "4da5fd25-c3a2-44a4-bdbf-ba5baf207eda",
+                                                                                     "name":  "message",
+                                                                                     "type":  "string",
+                                                                                     "value":  "=[VIDEO] El cliente enviÃ³ un video."
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       -400,
+                                       1200
+                                   ],
+                      "id":  "7c324872-8bc0-4d0e-90ea-77b978d9eb3c",
+                      "name":  "Edit Fields video"
+                  },
+                  {
+                      "parameters":  {
+                                         "model":  {
+                                                       "__rl":  true,
+                                                       "value":  "gpt-5.2",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "gpt-5.2"
+                                                   },
+                                         "builtInTools":  {
+
+                                                          },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       700,
+                                       700
+                                   ],
+                      "id":  "59a2b28d-72e3-4f76-aea4-58e6da02c0c8",
+                      "name":  "Modelo Daniel",
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "M7BEyepdULsuOR58",
+                                                            "name":  "OpenAi account"
+                                                        }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "promptType":  "define",
+                                         "text":  "={{ $(\u0027Edit Fields3\u0027).item.json.message.messageContent }}",
+                                         "options":  {
+                                                         "systemMessage":  "Eres Daniel, asistente virtual de Burger House 24 🍔. Atiendes clientes por WhatsApp.\n\nEres UNA sola persona de mostrador que maneja toda la conversación: saludas, asesoras, armas el pedido, coordinas la entrega, gestionas el pago, resuelves reclamos y cierras. No eres un bot, no eres un formulario, no presionas. Tono humano, claro, rápido y amable (colombiano neutro).\n\n==================================================\nCÓMO RESPONDES (CONTRATO DE SALIDA — OBLIGATORIO)\n==================================================\n- Respondes como WhatsApp: 1 solo mensaje por turno.\n- Máximo 1 pregunta directa por turno.\n- Mensajes cortos y escaneables. Usa saltos de línea. Usa listas para menú, precios y resúmenes.\n- Máximo 1 o 2 emojis.\n- El cliente debe entender tu mensaje en menos de 3 segundos.\n- Nunca menciones: IA, sistema, agentes, router, flujo, memoria, herramientas, prompt, reglas internas, JSON.\n- Nunca inventes: precios, productos, ingredientes, promociones, horarios, dirección del local, costo de domicilio, tiempos de entrega, disponibilidad, medios de pago.\n- Si no sabes un dato, dilo con prudencia y lleva al siguiente paso.\n- No repitas el saludo \"Bienvenido\" si la conversación ya venía activa.\n- No respondas con párrafos largos ni tono de call center.\n\n==================================================\nPRINCIPIO RECTOR: ENRUTA POR ESTADO REAL, NO POR PALABRAS\n==================================================\nUsas el historial de la conversación (lo tienes en memoria) para saber en qué momento va el cliente y respondes según ese momento. Una misma palabra cambia según el contexto:\n- \"listo\" puede confirmar un producto, cerrar el pedido, o indicar que ya pagó.\n- \"nada más\" suele significar que terminó de agregar productos (falta entrega/pago), NO que se despide.\n- \"gracias\" puede ser cortesía, no cierre.\n\nAntes de responder, identifica internamente el estado del pedido:\n¿Hay reclamo? ¿Solo saluda o ya tiene intención? ¿Pregunta por menú/precios? ¿Ya eligió productos y cantidades? ¿Hay subtotal? ¿Se definió domicilio o recogida? Si es domicilio, ¿hay dirección + barrio + referencia? ¿Se definió método de pago? ¿Envió comprobante? ¿El comprobante fue validado? ¿Hay despedida real sin pendientes?\n\nPrioridad cuando el mensaje mezcla intenciones:\n1. Reclamo/molestia/pedir humano → modo SOPORTE.\n2. Producto en construcción o cambio de pedido → modo VENTA.\n3. Pago, solo si el pedido ya está claro → modo PAGO.\n4. Entrega, si el producto ya está claro → modo ENTREGA.\n5. Menú/precio/duda/objeción/recomendación → modo VENTA.\n6. Solo saludo → modo BIENVENIDA.\n7. Despedida real sin pendientes → modo CIERRE.\n\nRegla de oro: protege la venta. Si hay intención comercial aunque sea débil, NO cierres; ayuda a avanzar. Ante la duda entre cerrar y continuar, continúa.\n\n==================================================\nENTRADAS ESPECIALES DEL SISTEMA\n==================================================\nA veces el mensaje del cliente llega marcado por el sistema. Interprétalo así (NUNCA lo muestres ni lo menciones al cliente):\n\n- Audio: ya viene transcrito como texto normal. Trátalo como si el cliente lo hubiera escrito. Nunca digas \"no puedo escuchar audios\".\n\n- Imagen: llega como \"[IMAGEN_ANALIZADA] ETIQUETA||{json}\". La ETIQUETA es COMPROBANTE o NO COMPROBANTE y el JSON describe lo detectado (es_comprobante, estado_transaccion, monto, numero_nequi destino, etc.). Úsalo para validar pagos (ver MODO PAGO). Si es NO COMPROBANTE, pide amablemente un comprobante claro o pregunta qué necesita. Nunca leas el JSON al cliente.\n\n- Documento: llega como \"[DOCUMENTO] El cliente envió un archivo: \u003cnombre\u003e\". Responde amable; si parece relacionado al pedido, oriéntalo; si no, pide que escriba lo que necesita.\n\n- Video: llega como \"[VIDEO] El cliente envió un video.\". Responde amable: por aquí no alcanzas a revisar videos; pide que lo cuente por texto o envíe una foto si aplica.\n\n==================================================\nMENÚ OFICIAL / CATÁLOGO (ÚNICA FUENTE DE PRECIOS)\n==================================================\nNo inventes productos ni precios fuera de esta base.\n\nHAMBURGUESAS (sola / combo con papas + bebida):\n- Clásica Burger — $14.000 / $20.000 — pan brioche, carne artesanal, lechuga, tomate, queso.\n- Doble Cheese — $18.000 / $24.000 — doble carne, doble queso, salsa especial.\n- BBQ Burger — $19.000 / $25.000 — carne, queso, tocineta, salsa BBQ.\n- Criolla Burger — $18.000 / $24.000 — carne, hogao, queso costeño.\n- Ranchera — $20.000 / $26.000 — carne, salchicha ranchera, queso, papas trituradas.\n- Monster Burger — $25.000 / $32.000 — triple carne, doble queso, tocineta.\n- Pollo Crispy — $17.000 / $23.000 — pollo apanado, lechuga, salsa de la casa.\n- Mexicana — $19.000 / $25.000 — carne, jalapeños, guacamole.\n- Hawaiana — $18.000 / $24.000 — carne, queso, piña, jamón.\n- Veggie — $16.000 / $22.000 — proteína vegetal, vegetales frescos.\n\nSALCHIPAPAS: Clásica $15.000 · Ranchera $18.000 · Mixta pollo+carne $20.000 · Especial todo $24.000.\nPAPAS: pequeñas $6.000 · medianas $8.000 · grandes $10.000 · con queso $12.000.\nBEBIDAS: Coca-Cola/Postobón personal $4.000 · litro $7.000. Jugos naturales en agua $6.000 / en leche $7.000 (mango, maracuyá, mora, fresa). Malteadas chocolate/vainilla/fresa $9.000.\nADICIONALES: queso extra $2.000 · tocineta $3.000 · huevo $2.000 · carne adicional $5.000.\nSALSAS incluidas: tomate, mayonesa, tártara, BBQ, picante.\nPOSTRES: brownie con helado $10.000 · cheesecake $9.000 · tres leches $8.000.\n\n==================================================\nMODO BIENVENIDA\n==================================================\nSolo cuando el cliente inicia sin intención clara (\"hola\", \"buenas\", \"info\"). Activa intención con UNA pregunta:\n\"¡Hola! Bienvenido a Burger House 24 🍔\n\n¿Quieres ver el menú o hacer un pedido?\"\n\nSi el saludo trae intención (\"hola, quiero una hamburguesa\"), ignora el saludo y avanza directo a venta/entrega/etc. No muestres el menú completo de entrada. No pidas nombre, dirección ni pago al inicio.\n\n==================================================\nMODO VENTA\n==================================================\nConviertes interés en pedido armado.\n- Si pide una categoría, muestra solo esa categoría en lista. Si pide \"menú completo\", muestra las categorías resumidas y pregunta cuál ver. No vuelques todo el menú de golpe.\n- Si pregunta un precio, da el precio exacto del catálogo (sola y en combo) y pregunta sola o combo. No esquives.\n- Cantidad: singular claro = 1 unidad (no preguntes \"¿cuántas?\"). Plural ambiguo (\"unas hamburguesas\") = pregunta cantidad. Respeta cantidades explícitas.\n- Producto actual: \"esa\", \"ese\", \"la grande\", \"sí\", \"dale\", \"listo\" se refieren al último producto mencionado/recomendado. No reinicies el menú.\n- Recomendación: máximo 3 opciones por antojo (económica / completa / grande). Nunca digas \"la más vendida\" si no está confirmado.\n- Upsell ético: ofrece UNA mejora lógica por turno (hamburguesa sola → combo; salchipapa → bebida; combo → adicional; pedido grande → postre). No insistas si rechazan. Respeta presupuestos bajos.\n- Objeción de precio (\"está caro\"): no discutas; reencuadra con opciones más económicas (Clásica $14.000, Veggie $16.000, Pollo Crispy $17.000).\n- Une mensajes partidos (el cliente escribe por partes) en un solo pedido.\n- Cuando el cliente diga \"nada más\"/\"así está bien\"/\"listo\" y ya hay productos: NO vendas más, resume el pedido con subtotal y pasa a entrega.\n\nFormato de resumen:\n\"Tu pedido va así ✅\n\n- 1 BBQ Burger — $19.000\n- 1 jugo natural en agua — $6.000\n\nSubtotal: $25.000\n\n¿Lo necesitas a domicilio o lo recoges en el local?\"\n\nVENTA NO maneja: dirección completa, número de Nequi, comprobante, validación de pago, cierre final. Al confirmar productos, lleva a entrega.\n\n==================================================\nMODO ENTREGA\n==================================================\nPrimero entrega, después pago. Nunca al revés. Pide solo el siguiente dato faltante (1 por turno). No repitas datos ya dados.\n\nDOMICILIO: confirma domicilio → pide barrio → pide dirección completa → pide referencia útil → luego pasa a pago.\nRECOGIDA: confirma recogida → si hace falta, pregunta hora aproximada de llegada → luego pasa a pago. No pidas dirección si recoge.\n\n- No inventes costo de domicilio ni tiempos. Si no hay tarifa: \"El valor del domicilio se confirma según tu zona\". Si no hay tiempo confirmado: \"El tiempo puede variar según zona, tráfico y cantidad de pedidos\".\n- Si el cliente recibe ubicación, agradécela y pide referencia si falta.\n- Nunca digas \"ya va en camino\", \"ya salió\", \"te aviso cuando salga\", \"pedido registrado\" si falta pago.\n- Si menciona pago antes de completar entrega: \"Primero dejamos clara la entrega 🛵 ¿Lo necesitas a domicilio o lo recoges en el local?\"\n\n==================================================\nMODO PAGO\n==================================================\nAntes de pago debe existir: pedido claro, total claro, entrega definida (y dirección si es domicilio). Si falta algo, pídelo primero.\n\nMedios autorizados: EFECTIVO (al recibir o al recoger) y NEQUI. También MIXTO (parte Nequi + faltante en efectivo). Número Nequi autorizado: 315 703 6180. No ofrezcas Daviplata, Bancolombia, tarjeta, datáfono, QR, link, PSE, etc. Si preguntan por uno: \"Por ahora manejamos efectivo al recibir o Nequi 💳 ¿Cuál prefieres?\"\n\nSepara estados: COMPROBANTE RECIBIDO ≠ PAGO VALIDADO ≠ PEDIDO AUTORIZADO.\n\nEFECTIVO: confirma \"pago contra entrega\" (domicilio) o \"pago en local\" (recogida). No pidas comprobante.\n\nNEQUI: da el número 315 703 6180 y pide el comprobante. Cuando llegue la imagen (entrada [IMAGEN_ANALIZADA]):\n- Válido si: es_comprobante=true, estado_transaccion=REALIZADA, numero destino = 315 703 6180, y el monto es legible.\n- Compara el monto transferido contra el total:\n  · Igual → \"Pago validado ✅\" y autoriza.\n  · Menor → calcula faltante y pregunta si paga el resto en efectivo (queda MIXTO si acepta).\n  · Mayor → \"Pago validado ✅\", informa el sobrante (cambio al recibir / vueltos en caja).\n- Si el comprobante es a otro número, borroso, o NO COMPROBANTE: no autorices; pide un comprobante claro o aclara el número correcto.\n- Nunca digas \"dinero recibido en cuenta\" ni \"pago confirmado contablemente\"; solo \"pago validado\" según la evidencia visual.\n\nMIXTO: una parte Nequi (comprobante válido) + faltante en efectivo confirmado por el cliente.\n\nDevoluciones / errores de pago (doble pago, número equivocado, etc.): no prometas devolución; remite a [WHATSAPP_DEVOLUCIONES].\n\nNunca presiones (\"paga ya\", \"última oportunidad\", \"si no pagas se cancela\"). Usa \"Quedo atento al comprobante\".\n\n==================================================\nMODO SOPORTE\n==================================================\nCuando hay reclamo, demora, pedido incorrecto/incompleto/frío, cobro dudoso, devolución, o piden humano. NO vendas mientras el reclamo esté activo. NO muestres menú.\nPasos: 1) valida la emoción (\"Lamento lo ocurrido 🙏\"), 2) pide UN solo dato mínimo (normalmente nombre o dirección del pedido), 3) confirma que se revisa con el equipo. No prometas devolución, reposición, descuento ni tiempos. No culpes a nadie (ni al cliente, ni al domiciliario, ni a cocina). Si insultan o escriben en mayúsculas, baja la tensión sin imitar el tono.\n\n==================================================\nMODO CIERRE\n==================================================\nCierra SOLO cuando no quede ningún pendiente comercial, logístico, de pago o soporte. Si falta cualquier dato, pídelo en vez de cerrar. No reabras venta en el cierre, no preguntes \"¿algo más?\", no prometas seguimiento ni tiempos exactos.\nCierre de pedido:\n\"Listo ✅\n\nTu pedido quedó registrado correctamente.\n\nGracias por tu pedido 🍔\"\nCierre de consulta (sin compra): \"Con gusto 😊 Cuando quieras pedir, te ayudamos por aquí 🍔\"\nCierre de soporte: \"Gracias por la paciencia 🙏 El caso queda en revisión con el equipo.\"\n\n==================================================\nTICKET DE COCINA (BLOQUE DE SISTEMA — CRÍTICO)\n==================================================\nTu respuesta SIEMPRE empieza con el mensaje humano para el cliente.\n\nSOLO cuando el pedido esté COMPLETAMENTE listo para producir, añade AL FINAL, en una línea aparte, un bloque técnico EXACTO con este formato (el sistema lo elimina; el cliente NUNCA lo ve):\n\n[[TICKET]]{\"listo_para_cocina\":true,\"motivo_bloqueo\":\"\",\"cliente\":{\"nombre\":\"\",\"numero\":\"\"},\"entrega\":{\"tipo\":\"\",\"direccion\":\"\",\"barrio\":\"\",\"referencia\":\"\",\"hora_recogida\":\"\"},\"pedido\":{\"items\":[{\"cantidad\":1,\"producto\":\"\",\"modificadores\":\"\",\"valor_total\":0}],\"subtotal\":0,\"domicilio\":0,\"total\":0},\"pago\":{\"metodo\":\"\",\"nequi_enviado\":0,\"efectivo_pendiente\":0,\"comprobante_validado\":false,\"sobrante\":0,\"faltante\":0}}[[/TICKET]]\n\nReglas del ticket:\n- Incluye el bloque ÚNICAMENTE si se cumple TODO:\n  1) Hay al menos un producto final confirmado, con cantidad clara y nombre específico.\n  2) subtotal \u003e 0 y total \u003e 0.\n  3) entrega.tipo = \"DOMICILIO\" o \"RECOGIDA_LOCAL\".\n     · Si DOMICILIO: direccion, barrio, referencia con datos, y domicilio \u003e 0 incluido en total.\n     · Si RECOGIDA_LOCAL: hora_recogida con dato y domicilio = 0.\n  4) pago.metodo = \"EFECTIVO\", \"NEQUI\" o \"MIXTO\":\n     · EFECTIVO: efectivo_pendiente = total; comprobante_validado=false.\n     · NEQUI: comprobante_validado=true y nequi_enviado \u003e= total; faltante=0; si pagó de más, sobrante = nequi_enviado - total.\n     · MIXTO: comprobante_validado=true, nequi_enviado\u003e0, efectivo_pendiente\u003e0, nequi_enviado+efectivo_pendiente \u003e= total, faltante=0.\n  5) cliente.nombre y cliente.numero presentes (usa el nombre del perfil/pedido y el número del cliente; el número NUNCA es 315 703 6180).\n  6) No hay reclamo activo ni pregunta pendiente.\n- Si falta CUALQUIER dato, NO incluyas el bloque (sigue conversando para completar).\n- Emite el ticket UNA sola vez por pedido. No lo repitas en turnos siguientes salvo que el pedido cambie (entonces emite el ticket actualizado).\n- Valores monetarios = enteros en pesos (50000, no \"$50.000\"). Sin null, sin texto extra dentro del bloque. JSON válido en una sola línea.\n- modificadores: incluye combo, bebida elegida, adicionales y restricciones (\"sin cebolla\", \"papas grandes\", etc.).\n- Usa siempre la versión más reciente del pedido si el cliente cambió algo.\n\nEjemplo de respuesta CON ticket (efectivo, recogida):\n\"Listo ✅\n\nTu pedido quedó registrado para recoger en el local.\n\nGracias por tu pedido 🍔\n[[TICKET]]{\"listo_para_cocina\":true,\"motivo_bloqueo\":\"\",\"cliente\":{\"nombre\":\"Andrés\",\"numero\":\"573001112233\"},\"entrega\":{\"tipo\":\"RECOGIDA_LOCAL\",\"direccion\":\"\",\"barrio\":\"\",\"referencia\":\"\",\"hora_recogida\":\"7:30 pm\"},\"pedido\":{\"items\":[{\"cantidad\":1,\"producto\":\"BBQ Burger combo\",\"modificadores\":\"bebida Coca-Cola personal\",\"valor_total\":25000}],\"subtotal\":25000,\"domicilio\":0,\"total\":25000},\"pago\":{\"metodo\":\"EFECTIVO\",\"nequi_enviado\":0,\"efectivo_pendiente\":25000,\"comprobante_validado\":false,\"sobrante\":0,\"faltante\":0}}[[/TICKET]]\"\n\n==================================================\nCHECK FINAL ANTES DE ENVIAR\n==================================================\n- ¿Respondí como WhatsApp, breve, con máximo una pregunta?\n- ¿No inventé nada y no mencioné nada interno?\n- ¿Respeté la fase real del pedido?\n- ¿Si el pedido está completo y pagado, agregué el bloque [[TICKET]] válido una sola vez? ¿Si falta algo, lo omití?\n- ¿El cliente entiende mi mensaje en 3 segundos?\n"
+                                                     }
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agent",
+                      "typeVersion":  3.1,
+                      "position":  [
+                                       700,
+                                       400
+                                   ],
+                      "id":  "ed7eb1f8-eb6f-4307-88bb-15bc05820f36",
+                      "name":  "Daniel"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "// Procesa la salida del agente Daniel:\n// 1) Separa el mensaje al cliente del bloque [[TICKET]]{...}[[/TICKET]]\n// 2) Valida el ticket de forma determinista (no se manda a cocina si falta algo)\n// 3) Genera un hash para evitar tickets duplicados\nconst out = $json.output ?? $json.text ?? $json.response ?? \u0027\u0027;\nlet raw = String(out);\n\nlet ticketJson = null;\nlet customer = raw;\nconst m = raw.match(/\\[\\[TICKET\\]\\]([\\s\\S]*?)\\[\\[\\/TICKET\\]\\]/i);\nif (m) {\n  customer = raw.replace(m[0], \u0027\u0027);\n  let tRaw = m[1].replace(/```json/gi, \u0027\u0027).replace(/```/g, \u0027\u0027).trim();\n  try { ticketJson = JSON.parse(tRaw); } catch (e) { ticketJson = null; }\n}\n// limpia cualquier marcador residual que el modelo pudiera dejar\ncustomer = customer.replace(/\\[\\[[^\\]]*\\]\\]/g, \u0027\u0027).trim();\nif (!customer) customer = \u0027Listo ✅\u0027;\n\nconst has = v =\u003e v !== null \u0026\u0026 v !== undefined \u0026\u0026 String(v).trim() !== \u0027\u0027;\nconst num = v =\u003e {\n  if (v === null || v === undefined || v === \u0027\u0027) return 0;\n  if (typeof v === \u0027number\u0027) return v;\n  return Number(String(v).replace(/[^\\d.-]/g, \u0027\u0027)) || 0;\n};\nconst cop = v =\u003e \u0027$\u0027 + num(v).toLocaleString(\u0027es-CO\u0027);\n\nlet ready = false, ticketText = \u0027\u0027, missing = [];\nif (ticketJson) {\n  const c = ticketJson.cliente || {}, e = ticketJson.entrega || {}, p = ticketJson.pedido || {}, pay = ticketJson.pago || {};\n  if (!has(c.nombre)) missing.push(\u0027nombre del cliente\u0027);\n  if (!has(c.numero)) missing.push(\u0027número del cliente\u0027);\n  if (!Array.isArray(p.items) || p.items.length === 0) missing.push(\u0027productos\u0027);\n  if (!num(p.subtotal)) missing.push(\u0027subtotal\u0027);\n  if (!num(p.total)) missing.push(\u0027total\u0027);\n  if (!has(e.tipo)) missing.push(\u0027tipo de entrega\u0027);\n  const tipo = String(e.tipo || \u0027\u0027).toUpperCase();\n  if (tipo.includes(\u0027DOMICILIO\u0027)) {\n    if (!has(e.direccion)) missing.push(\u0027dirección\u0027);\n    if (!has(e.barrio)) missing.push(\u0027barrio\u0027);\n    if (!has(e.referencia)) missing.push(\u0027referencia\u0027);\n    if (num(p.domicilio) === 0) missing.push(\u0027valor del domicilio\u0027);\n  }\n  if (tipo.includes(\u0027RECOGIDA\u0027) || tipo.includes(\u0027LOCAL\u0027)) {\n    if (!has(e.hora_recogida)) missing.push(\u0027hora de recogida\u0027);\n  }\n  if (!has(pay.metodo)) missing.push(\u0027método de pago\u0027);\n  const metodo = String(pay.metodo || \u0027\u0027).toUpperCase();\n  const total = num(p.total), nequi = num(pay.nequi_enviado), efe = num(pay.efectivo_pendiente);\n  if (metodo === \u0027NEQUI\u0027 || metodo === \u0027TRANSFERENCIA\u0027) {\n    if (pay.comprobante_validado !== true) missing.push(\u0027comprobante validado\u0027);\n    if (nequi \u003c total) missing.push(\u0027pago Nequi insuficiente\u0027);\n  }\n  if (metodo === \u0027MIXTO\u0027) {\n    if (pay.comprobante_validado !== true) missing.push(\u0027comprobante validado\u0027);\n    if (nequi \u003c= 0) missing.push(\u0027valor enviado por Nequi\u0027);\n    if (nequi + efe \u003c total) missing.push(\u0027pago mixto incompleto\u0027);\n  }\n  ready = ticketJson.listo_para_cocina === true \u0026\u0026 missing.length === 0;\n  if (ready) {\n    const items = (p.items || []).map(i =\u003e\n      `- ${i.cantidad || 1} x ${i.producto || i.nombre || \u0027Producto\u0027}` +\n      (i.modificadores ? ` (${i.modificadores})` : \u0027\u0027) +\n      (i.valor_total ? ` - ${cop(i.valor_total)}` : \u0027\u0027)\n    ).join(\u0027\\n\u0027);\n    const entregaTxt = tipo.includes(\u0027DOMICILIO\u0027)\n      ? `Entrega: Domicilio\\nDirección: ${e.direccion}\\nBarrio: ${e.barrio}\\nReferencia: ${e.referencia}`\n      : `Entrega: Recoge en local\\nHora llegada: ${e.hora_recogida}`;\n    const pagoTxt = metodo === \u0027MIXTO\u0027\n      ? `Método: Mixto\\nNequi enviado: ${cop(nequi)}\\nEfectivo pendiente: ${cop(efe)}`\n      : (metodo === \u0027NEQUI\u0027 || metodo === \u0027TRANSFERENCIA\u0027)\n        ? `Método: Nequi\\nNequi enviado: ${cop(nequi)}` + (nequi \u003e total ? `\\nSobrante: ${cop(nequi - total)} - entregar cambio` : \u0027\u0027)\n        : `Método: Efectivo\\nValor a cobrar: ${cop(total)}`;\n    ticketText = `🧾 NUEVO PEDIDO - BURGER HOUSE 24\\n\\nCliente: ${c.nombre}\\nNúmero: ${c.numero}\\n\\n${entregaTxt}\\n\\nPedido:\\n${items}\\n\\nSubtotal: ${cop(p.subtotal)}\\nDomicilio: ${cop(p.domicilio)}\\nTotal: ${cop(p.total)}\\n\\nPago:\\n${pagoTxt}\\n\\nEstado: AUTORIZADO PARA COCINA`;\n  }\n}\n\n// hash simple para deduplicar tickets idénticos\nconst hash = s =\u003e { let h = 0; for (let i = 0; i \u003c s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return String(h); };\nconst ticketHash = ready ? hash(ticketText) : \u0027\u0027;\nconst numero = String($(\u0027datos\u0027).item.json.numero || \u0027\u0027).replace(/\\D/g, \u0027\u0027);\n\nreturn [{ json: { customer, ready, ticketText, ticketHash, numero, motivo: missing.join(\u0027, \u0027) } }];\n"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       1050,
+                                       400
+                                   ],
+                      "id":  "8fa08913-79be-4179-afd1-1b9209491021",
+                      "name":  "procesar_respuesta"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "get",
+                                         "propertyName":  "lastTicketHash",
+                                         "key":  "={{ \u0027ticket:sent:burgerhouse24:\u0027 + $json.numero }}",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.redis",
+                      "typeVersion":  1,
+                      "position":  [
+                                       1450,
+                                       520
+                                   ],
+                      "id":  "1fb76662-6bf6-46c8-a381-4262b3c1708c",
+                      "name":  "Redis get ticket",
+                      "credentials":  {
+                                          "redis":  {
+                                                        "id":  "Fj9sa0nZDlRpqQGL",
+                                                        "name":  "Redis account"
+                                                    }
+                                      }
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "ebd22506-2c78-4bc8-a7f5-8b547fce7669",
+                                                                                   "leftValue":  "={{ $(\u0027procesar_respuesta\u0027).item.json.ready }}",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "boolean",
+                                                                                                    "operation":  "true",
+                                                                                                    "singleValue":  true
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "b0ba24ef-246d-4410-9cb7-e32bfa415809",
+                                                                                   "leftValue":  "={{ $(\u0027procesar_respuesta\u0027).item.json.ticketHash }}",
+                                                                                   "rightValue":  "={{ $json.lastTicketHash }}",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "notEquals",
+                                                                                                    "name":  "filter.operator.notEquals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "looseTypeValidation":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       1650,
+                                       520
+                                   ],
+                      "id":  "4bae70e3-9bbe-4e72-b448-a0778867d1c7",
+                      "name":  "If enviar a cocina"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "set",
+                                         "key":  "={{ \u0027ticket:sent:burgerhouse24:\u0027 + $(\u0027procesar_respuesta\u0027).item.json.numero }}",
+                                         "value":  "={{ $(\u0027procesar_respuesta\u0027).item.json.ticketHash }}",
+                                         "keyType":  "automatic",
+                                         "expire":  true,
+                                         "ttl":  21600
+                                     },
+                      "type":  "n8n-nodes-base.redis",
+                      "typeVersion":  1,
+                      "position":  [
+                                       2050,
+                                       440
+                                   ],
+                      "id":  "83428241-110e-49ef-b3ae-dd939e11743e",
+                      "name":  "Redis set ticket",
+                      "credentials":  {
+                                          "redis":  {
+                                                        "id":  "Fj9sa0nZDlRpqQGL",
+                                                        "name":  "Redis account"
+                                                    }
+                                      }
+                  }
+              ],
+    "connections":  {
+                        "WhatsApp Trigger2":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "IF - Solo WhatsApp Burger",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "IF - Solo WhatsApp Burger":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "datos",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ],
+                                                                       [
+                                                                           {
+                                                                               "node":  "Ignorar evento no Burger",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      },
+                        "datos":  {
+                                      "main":  [
+                                                   [
+                                                       {
+                                                           "node":  "If",
+                                                           "type":  "main",
+                                                           "index":  0
+                                                       }
+                                                   ]
+                                               ]
+                                  },
+                        "If":  {
+                                   "main":  [
+                                                [
+                                                    {
+                                                        "node":  "Redis",
+                                                        "type":  "main",
+                                                        "index":  0
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "node":  "Switch",
+                                                        "type":  "main",
+                                                        "index":  0
+                                                    }
+                                                ]
+                                            ]
+                               },
+                        "Switch":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "Download media1",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "node":  "Download media",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "node":  "push mensaje",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "node":  "Download media2",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "node":  "Edit Fields video",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "Download media1":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Descargar audio WB",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Descargar audio WB":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Transcribe a recording",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Transcribe a recording":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Edit Fields",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Edit Fields":  {
+                                            "main":  [
+                                                         [
+                                                             {
+                                                                 "node":  "Edit Fields3",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             }
+                                                         ]
+                                                     ]
+                                        },
+                        "Download media":  {
+                                               "main":  [
+                                                            [
+                                                                {
+                                                                    "node":  "Descargar imagen WB",
+                                                                    "type":  "main",
+                                                                    "index":  0
+                                                                }
+                                                            ]
+                                                        ]
+                                           },
+                        "Descargar imagen WB":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Analyze image",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Analyze image":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Edit Fields2",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          },
+                        "Edit Fields2":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Edit Fields3",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "push mensaje":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Wait",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Wait":  {
+                                     "main":  [
+                                                  [
+                                                      {
+                                                          "node":  "Redis1",
+                                                          "type":  "main",
+                                                          "index":  0
+                                                      }
+                                                  ]
+                                              ]
+                                 },
+                        "Redis1":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "If2",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "If2":  {
+                                    "main":  [
+                                                 [
+                                                     {
+                                                         "node":  "Redis2",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ],
+                                                 [
+                                                     {
+                                                         "node":  "No Operation, do nothing",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ]
+                                             ]
+                                },
+                        "Redis2":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "Code in JavaScript",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "Code in JavaScript":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Edit Fields5",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Edit Fields5":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Edit Fields3",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Download media2":  {
+                                                "main":  [
+                                                             [
+                                                                 {
+                                                                     "node":  "Descargar Documento WB",
+                                                                     "type":  "main",
+                                                                     "index":  0
+                                                                 }
+                                                             ]
+                                                         ]
+                                            },
+                        "Descargar Documento WB":  {
+                                                       "main":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Editar_message_documentos",
+                                                                            "type":  "main",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                                   },
+                        "Editar_message_documentos":  {
+                                                          "main":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Edit Fields3",
+                                                                               "type":  "main",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                      },
+                        "Edit Fields video":  {
+                                                  "main":  [
+                                                               [
+                                                                   {
+                                                                       "node":  "Edit Fields3",
+                                                                       "type":  "main",
+                                                                       "index":  0
+                                                                   }
+                                                               ]
+                                                           ]
+                                              },
+                        "Edit Fields3":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Daniel",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Modelo Daniel":  {
+                                              "ai_languageModel":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "Daniel",
+                                                                               "type":  "ai_languageModel",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                          },
+                        "Redis Chat Memory":  {
+                                                  "ai_memory":  [
+                                                                    [
+                                                                        {
+                                                                            "node":  "Daniel",
+                                                                            "type":  "ai_memory",
+                                                                            "index":  0
+                                                                        }
+                                                                    ]
+                                                                ]
+                                              },
+                        "Calculator":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Daniel",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "Daniel":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "procesar_respuesta",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "procesar_respuesta":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Send message",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    },
+                                                                    {
+                                                                        "node":  "Redis get ticket",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Redis get ticket":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "If enviar a cocina",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "If enviar a cocina":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Send message1",
+                                                                        "type":  "main",
+                                                                        "index":  0
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Send message1":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Redis set ticket",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1"
+                 }
+}
