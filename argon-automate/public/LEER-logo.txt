@@ -1,0 +1,22 @@
+USAR EL PNG EXACTO DEL LOGO
+===========================
+
+Por ahora el logo es un SVG vectorial que reproduce tu imagen (con glow rojo).
+Si quieres usar el PNG EXACTO que enviaste (con su glow y antialiasing reales):
+
+1. Guarda tu imagen del logo en esta carpeta con el nombre:
+       argon-mark.png
+   (idealmente con fondo transparente — la que enviaste ya lo tiene)
+
+2. Abre el archivo:
+       argon-automate/components/Logo.tsx
+
+3. Cambia esta línea:
+       const USE_IMAGE_LOGO = false;
+   por:
+       const USE_IMAGE_LOGO = true;
+
+4. Guarda. Todos los logos del sitio (navbar, footer, núcleo del hero,
+   botón del chat y header del chat) usarán automáticamente tu PNG.
+
+Listo.

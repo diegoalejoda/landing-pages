@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BiiO Training Room — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* colors — pure grayscale */
+    --black: #000000;
+    --void: #050505;
+    --coal: #0c0c0c;
+    --panel: #131313;
+    --panel-2: #1b1b1b;
+    --edge: #2a2a2a;
+    --edge-hi: #3a3a3a;
+    --smoke: #8c8c8c;
+    --silver: #c2c2c2;
+    --white: #ffffff;
+    --paper: #f3f3f1;
+    --paper-raised: #ffffff;
+    --ink: #0a0a0a;
+    --ink-muted: #6b6b6b;
+    --line: #e2e2e0;
+    --schedule-core: #5a5a5a;
+
+    --chrome: linear-gradient(180deg, #ffffff 0%, #e6e6e6 14%, #8f8f8f 40%, #f6f6f6 52%, #7c7c7c 63%, #cfcfcf 82%, #ffffff 100%);
+
+    /* typography */
+    --font-poster: "Anton", Impact, "Arial Narrow", sans-serif;
+    --font-display: "Oswald", Impact, "Arial Narrow", sans-serif;
+    --font-body: "Inter", Arial, sans-serif;
+
+    /* rounded */
+    --rounded-none: 0px;
+    --rounded-sm: 3px;
+    --rounded-md: 8px;
+    --rounded-pill: 999px;
+
+    /* spacing */
+    --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+    --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px; --space-4xl: 128px;
+
+    /* elevation */
+    --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.08);
+    --shadow-hard: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #fbfbf9;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+
+  .chrome { background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 1px rgba(0,0,0,0.6)); }
+  .slash { display: inline-block; width: 42px; height: 11px; background-image: repeating-linear-gradient(115deg, currentColor 0 2px, transparent 2px 7px); vertical-align: middle; }
+
+  /* guide chrome */
+  .guide-header { padding: 56px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .guide-header h1 { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; font-size: 52px; line-height: 0.9; margin: 0 0 12px; }
+  .guide-header p { color: var(--ink-muted); max-width: 660px; margin: 0 0 8px; }
+  .guide-note { font-size: 13px; color: var(--ink-muted); }
+  .guide-note code { background: #eee; padding: 1px 5px; border-radius: 3px; }
+  section.block { padding: 44px 0 8px; border-bottom: 1px solid var(--line); }
+  section.block > h2 { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; font-size: 32px; margin: 0 0 6px; }
+  section.block > .desc { color: var(--ink-muted); font-size: 14px; max-width: 720px; margin: 0 0 26px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--ink-muted); font-family: var(--font-body); }
+  .spec { font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+  /* colors */
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .swatch { border: 1px solid var(--line); border-radius: var(--rounded-md); overflow: hidden; background: var(--paper-raised); }
+  .swatch .chipbox { height: 92px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 600; font-size: 13px; }
+  .swatch .meta { padding: 10px 12px; }
+  .swatch .meta b { display: block; font-size: 13px; }
+
+  /* typography */
+  .type-row { display: grid; grid-template-columns: 190px 1fr; gap: var(--space-lg); align-items: baseline; padding: var(--space-md) 0; border-top: 1px dashed var(--line); }
+  .type-row:first-of-type { border-top: 0; }
+  .sp-poster, .sp-h2, .sp-price, .sp-stat { font-family: var(--font-poster); font-weight: 400; text-transform: uppercase; }
+  .sp-poster { font-size: 92px; line-height: 0.86; }
+  .sp-h2 { font-size: 62px; line-height: 0.92; }
+  .sp-price { font-size: 66px; line-height: 0.88; }
+  .sp-stat { font-size: 56px; line-height: 0.9; }
+  .sp-h3, .sp-nav, .sp-eyebrow, .sp-caption { font-family: var(--font-display); text-transform: uppercase; }
+  .sp-h3 { font-size: 26px; font-weight: 600; line-height: 1.05; }
+  .sp-nav { font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
+  .sp-eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.28em; }
+  .sp-caption { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; }
+  .sp-lead { font-family: var(--font-body); font-size: 18px; font-weight: 500; line-height: 1.65; color: var(--ink-muted); }
+  .sp-body { font-family: var(--font-body); font-size: 16px; font-weight: 500; line-height: 1.6; }
+
+  /* spacing */
+  .space-row { display: grid; grid-template-columns: 110px 90px 1fr; gap: var(--space-md); align-items: center; padding: 7px 0; }
+  .space-bar { height: 18px; background: var(--ink); }
+
+  /* radius */
+  .radius-grid { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+  .radius-box { width: 150px; height: 90px; background: var(--panel); color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+
+  /* texture demos */
+  .tex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+  .tex-card { position: relative; overflow: hidden; height: 150px; background: var(--black); border: 1px solid var(--edge); display: flex; align-items: center; justify-content: center; color: var(--white); }
+  .tex-label { position: absolute; bottom: 8px; left: 10px; font-size: 11px; color: var(--smoke); font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; z-index: 3; }
+  .halftone-demo { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.55) 1.3px, transparent 1.6px); background-size: 11px 11px; opacity: 0.5; -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 10%, transparent 70%); mask-image: radial-gradient(circle at 50% 40%, #000 10%, transparent 70%); }
+  .grain-demo::after { content: ""; position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"); }
+
+  /* elevation */
+  .elev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+  .elev-card { padding: var(--space-lg); border-radius: var(--rounded-md); background: var(--paper-raised); min-height: 110px; }
+  .elev-dark-stage { background: var(--void); border-radius: var(--rounded-md); padding: var(--space-lg); }
+
+  /* components */
+  .stage { border: 1px solid var(--line); border-radius: var(--rounded-md); padding: var(--space-xl); margin-bottom: var(--space-lg); background: var(--paper); }
+  .stage.dark { background: var(--void); color: var(--white); }
+  .stage h3 { margin: 0 0 4px; font-family: var(--font-display); text-transform: uppercase; font-size: 18px; font-weight: 600; }
+  .stage .desc { font-size: 13px; color: var(--ink-muted); margin: 0 0 20px; }
+  .stage.dark .desc { color: rgba(255, 255, 255, 0.6); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-start; }
+  .demo { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .demo > .label { order: 2; }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 50px; padding: 0 26px; border: 2px solid transparent;
+    border-radius: var(--rounded-sm); cursor: pointer;
+    font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; transition: transform 160ms ease;
+  }
+  .button-primary { color: var(--black); background: var(--white); }
+  .button-primary.is-hover { transform: translateY(-2px); background: #eaeaea; }
+  .button-ghost { color: var(--white); border-color: rgba(255, 255, 255, 0.6); background: rgba(255,255,255,0.04); }
+  .button-outline { color: var(--ink); border-color: var(--ink); background: transparent; }
+  .button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .filter-chip {
+    min-height: 34px; padding: 0 14px; color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: var(--rounded-pill); cursor: pointer;
+    font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .filter-chip.is-active { color: var(--white); background: var(--ink); border-color: var(--ink); }
+
+  .feature-grid-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .feature-card { padding: 38px 30px; border-right: 1px solid var(--line); background: var(--paper); }
+  .feature-card:last-child { border-right: 0; }
+  .feature-card .card-num { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.2em; color: var(--ink-muted); }
+  .feature-card h4 { margin: 14px 0 12px; font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.05; text-transform: uppercase; }
+  .feature-card p { margin: 0; color: var(--ink-muted); font-weight: 500; font-size: 14px; }
+
+  .gallery-demo { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 120px; gap: 10px; }
+  .gallery-demo figure { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--edge); background: var(--panel); }
+  .gallery-demo .g-big { grid-column: span 1; grid-row: span 2; }
+  .gallery-demo .g-wide { grid-column: span 2; }
+  .g-fill { width: 100%; height: 100%; background: repeating-linear-gradient(45deg, #1c1c1c 0 12px, #232323 12px 24px); }
+  .gallery-demo figcaption { position: absolute; left: 0; bottom: 0; width: 100%; padding: 8px 12px; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: linear-gradient(0deg, rgba(0,0,0,0.85), transparent); }
+
+  .pricing-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; align-items: end; }
+  .price-card { padding: 36px 34px; background: var(--paper-raised); border: 1px solid var(--line); }
+  .price-card .plan { font-family: var(--font-display); text-transform: uppercase; font-weight: 600; margin: 0; color: var(--ink-muted); }
+  .price-card .amount { font-family: var(--font-poster); font-size: 56px; line-height: 0.88; text-transform: uppercase; margin: 14px 0 0; font-weight: 400; }
+  .price-card ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--ink-muted); font-weight: 500; font-size: 14px; }
+  .price-card li { display: flex; gap: 10px; }
+  .price-card li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 7px; background: currentColor; border-radius: 50%; opacity: 0.5; }
+  .price-card.featured { color: var(--white); background: var(--ink); border-top: 14px solid var(--white); transform: translateY(-22px); }
+  .price-card.featured .plan { color: rgba(255,255,255,0.7); }
+  .price-card.featured ul { color: rgba(255, 255, 255, 0.72); }
+
+  .flow-card { padding: 34px; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--rounded-md); max-width: 300px; }
+  .flow-card .num { color: var(--white); opacity: 0.4; font-family: var(--font-poster); font-size: 40px; font-weight: 400; }
+  .flow-card h4 { margin: 10px 0 8px; font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.05; text-transform: uppercase; }
+  .flow-card p { margin: 0; color: rgba(255, 255, 255, 0.62); font-weight: 500; font-size: 14px; }
+
+  .schedule-demo { border-collapse: collapse; text-align: center; font-weight: 600; width: 100%; max-width: 560px; background: var(--paper-raised); }
+  .schedule-demo th, .schedule-demo td { padding: 14px 12px; border: 1px solid var(--line); }
+  .schedule-demo th { color: var(--ink-muted); background: #fafafa; font-family: var(--font-display); text-transform: uppercase; font-weight: 600; }
+  .schedule-demo td { font-family: var(--font-display); }
+  .cell-prime { background: var(--white); color: var(--black); }
+  .cell-core { background: var(--schedule-core); color: var(--white); }
+  .cell-flow { background: var(--ink); color: var(--white); }
+  .cell-dim { opacity: 0.18; }
+  .cell-selected { box-shadow: inset 0 0 0 3px var(--white); }
+  .cell-prime.cell-selected { box-shadow: inset 0 0 0 3px var(--black); }
+  .legend-demo { display: flex; gap: 18px; margin-top: 12px; font-family: var(--font-display); text-transform: uppercase; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+  .legend-demo span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 14px; height: 14px; border: 1px solid var(--line); border-radius: 50%; }
+  .dot.prime { background: var(--white); } .dot.core { background: var(--schedule-core); } .dot.flow { background: var(--ink); }
+
+  .marquee-demo { overflow: hidden; border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); background: var(--void); padding: 14px 0; }
+  .marquee-demo .track { display: flex; gap: 26px; padding: 0 26px; font-family: var(--font-poster); font-size: 26px; text-transform: uppercase; color: rgba(255,255,255,0.22); white-space: nowrap; }
+  .marquee-demo .track b { color: var(--white); font-weight: 400; }
+
+  .nav-demo { display: flex; gap: 32px; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 15px; }
+  .nav-demo a { position: relative; color: rgba(255, 255, 255, 0.68); text-decoration: none; padding-bottom: 6px; }
+  .nav-demo a.is-hover { color: var(--white); border-bottom: 2px solid var(--white); }
+
+  /* dos and don'ts */
+  .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+  @media (max-width: 720px) { .dd-grid { grid-template-columns: 1fr; } .type-row { grid-template-columns: 1fr; } }
+  .dd-col { border: 1px solid var(--line); border-radius: var(--rounded-md); padding: var(--space-lg); background: var(--paper-raised); }
+  .dd-col h3 { margin: 0 0 14px; font-family: var(--font-display); text-transform: uppercase; font-size: 18px; font-weight: 600; }
+  .dd-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 14px; }
+  .dd-col li { padding-left: 26px; position: relative; }
+  .dd-do li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; color: #1a1a1a; }
+  .dd-dont li::before { content: "✗"; position: absolute; left: 0; font-weight: 800; color: #999; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="guide-header">
+    <h1>BiiO Training Room <span class="chrome">Design System</span></h1>
+    <p>Monochrome poster design system for the BiiO landing — pure black &amp; white, chrome/metallic display type, halftone and grain texture, condensed uppercase headlines inspired by "SE BUSCA" recruitment posters.</p>
+    <p class="guide-note">This file is the human-readable mirror of <code>docs/design.md</code>. The <code>.md</code> is the source of truth; every value here is rendered from the same tokens via CSS custom properties.</p>
+  </header>
+
+  <section class="block" id="colors">
+    <h2>Colors</h2>
+    <p class="desc">Pure grayscale — no hue anywhere. Emphasis comes from white-on-black contrast and the chrome gradient, never from color. The schedule's three rate tiers are encoded purely by value.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chipbox" style="background:var(--black);color:var(--white)">white text</div><div class="meta"><b>black</b><span class="spec">#000000 — hero / recruit / footer</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--void);color:var(--white)">white text</div><div class="meta"><b>void</b><span class="spec">#050505 — dark sections</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--coal);color:var(--white)">white text</div><div class="meta"><b>coal</b><span class="spec">#0c0c0c — metric band</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--panel);color:var(--white)">white text</div><div class="meta"><b>panel</b><span class="spec">#131313 — raised cards</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--panel-2);color:var(--white)">white text</div><div class="meta"><b>panel-2</b><span class="spec">#1b1b1b</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--edge);color:var(--white)">white text</div><div class="meta"><b>edge</b><span class="spec">#2a2a2a — dark hairline</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--edge-hi);color:var(--white)">white text</div><div class="meta"><b>edge-hi</b><span class="spec">#3a3a3a</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--smoke);color:var(--black)">black text</div><div class="meta"><b>smoke</b><span class="spec">#8c8c8c — meta labels</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--paper);color:var(--ink)">ink text</div><div class="meta"><b>paper</b><span class="spec">#f3f3f1 — light sections</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--paper-raised);color:var(--ink)">ink text</div><div class="meta"><b>paper-raised</b><span class="spec">#ffffff — panels</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--ink);color:var(--white)">white text</div><div class="meta"><b>ink</b><span class="spec">#0a0a0a — text on light</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--ink-muted);color:var(--white)">white text</div><div class="meta"><b>ink-muted</b><span class="spec">#6b6b6b — muted on light</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--line);color:var(--ink)">ink text</div><div class="meta"><b>line</b><span class="spec">#e2e2e0 — light hairline</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--white);color:var(--black);border-bottom:1px solid var(--line)">black text</div><div class="meta"><b>white</b><span class="spec">#ffffff — the action color</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--schedule-core);color:var(--white)">white text</div><div class="meta"><b>schedule-core</b><span class="spec">#5a5a5a — core rate tier</span></div></div>
+      <div class="swatch"><div class="chipbox" style="background:var(--chrome);color:var(--black)">chrome gradient</div><div class="meta"><b>chrome</b><span class="spec">display-type gradient</span></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="typography">
+    <h2>Typography</h2>
+    <p class="desc">Anton 400 uppercase is the poster voice (hero words, h2, prices, stats). Oswald 500–600 is the structural voice (nav, buttons, eyebrows, h3, chips, captions). Inter 400–500 is body, never uppercased. Anton sizes fluid-scale with clamps in implementation.</p>
+    <div class="type-row"><div><span class="label">poster (chrome)</span><br /><span class="spec">Anton · clamp→220px · 400 · 0.86</span></div><div class="sp-poster chrome">Se busca</div></div>
+    <div class="type-row"><div><span class="label">h2</span><br /><span class="spec">Anton · clamp→82px · 400 · 0.92</span></div><div class="sp-h2">Tres flujos.</div></div>
+    <div class="type-row"><div><span class="label">price</span><br /><span class="spec">Anton · clamp→82px · 400 · 0.88</span></div><div class="sp-price">70 mil</div></div>
+    <div class="type-row"><div><span class="label">stat</span><br /><span class="spec">Anton · clamp→66px · 400 · 0.90</span></div><div class="sp-stat">45-60</div></div>
+    <div class="type-row"><div><span class="label">h3</span><br /><span class="spec">Oswald · 26px · 600 · 1.05</span></div><div class="sp-h3">Rooms equipados</div></div>
+    <div class="type-row"><div><span class="label">nav</span><br /><span class="spec">Oswald · 15px · 600</span></div><div class="sp-nav">Inicio &nbsp; Rooms &nbsp; Tarifas</div></div>
+    <div class="type-row"><div><span class="label">eyebrow</span><br /><span class="spec">Oswald · 14px · 600 · 0.28em</span></div><div><span class="slash" style="color:var(--ink-muted)"></span> <span class="sp-eyebrow">Tarifas y horarios</span></div></div>
+    <div class="type-row"><div><span class="label">caption</span><br /><span class="spec">Oswald · 13px · 600</span></div><div class="sp-caption">Prime · Core · Flow</div></div>
+    <div class="type-row"><div><span class="label">lead</span><br /><span class="spec">Inter · 18px · 500 · 1.65</span></div><div class="sp-lead">BiiO no vende la clase del entrenador. BiiO vende acceso al espacio.</div></div>
+    <div class="type-row"><div><span class="label">body</span><br /><span class="spec">Inter · 16px · 500 · 1.60</span></div><div class="sp-body">Espacios compactos, intensos y adaptables para funcional, movilidad y fuerza ligera.</div></div>
+  </section>
+
+  <section class="block" id="texture">
+    <h2>Chrome, Texture &amp; Light</h2>
+    <p class="desc">Signature treatments that carry richness without UI color: chrome type, halftone dot fields, film grain, diagonal slash marks — plus the one sanctioned hue, a cool-blue ambient glow (light only) that echoes the neon in the room photos and drifts slowly over dark surfaces.</p>
+    <div class="tex-grid">
+      <div class="tex-card"><span class="chrome" style="font-family:var(--font-poster);font-size:40px;text-transform:uppercase;">BiiO</span><span class="tex-label">chrome type</span></div>
+      <div class="tex-card"><span class="halftone-demo"></span><span class="tex-label">halftone dots</span></div>
+      <div class="tex-card grain-demo"><span class="tex-label">film grain</span></div>
+      <div class="tex-card"><span class="slash" style="color:var(--white);width:80px;height:20px;"></span><span class="tex-label">slash / hatch</span></div>
+      <div class="tex-card" style="overflow:hidden;"><span style="position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(50px);background:radial-gradient(circle,rgba(96,156,255,0.55),transparent 66%);top:-20px;left:-20px;"></span><span style="position:absolute;width:160px;height:160px;border-radius:50%;filter:blur(50px);background:radial-gradient(circle,rgba(226,238,255,0.4),transparent 70%);bottom:-20px;right:-10px;"></span><span class="tex-label">ambient light (blue + white glow)</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="spacing">
+    <h2>Spacing</h2>
+    <p class="desc">4-based ladder. 8–38px is the working rhythm inside components; 72–128px separates sections (fluid: clamp(72px, 9vw, 128px)). Content shell: min(1200px, 100vw − 48px).</p>
+    <div style="margin-bottom: var(--space-xl);">
+      <div class="space-row"><span class="label">2xs</span><span class="spec">4px</span><div class="space-bar" style="width:4px"></div></div>
+      <div class="space-row"><span class="label">xs</span><span class="spec">8px</span><div class="space-bar" style="width:8px"></div></div>
+      <div class="space-row"><span class="label">sm</span><span class="spec">12px</span><div class="space-bar" style="width:12px"></div></div>
+      <div class="space-row"><span class="label">md</span><span class="spec">16px</span><div class="space-bar" style="width:16px"></div></div>
+      <div class="space-row"><span class="label">lg</span><span class="spec">24px</span><div class="space-bar" style="width:24px"></div></div>
+      <div class="space-row"><span class="label">xl</span><span class="spec">32px</span><div class="space-bar" style="width:32px"></div></div>
+      <div class="space-row"><span class="label">2xl</span><span class="spec">48px</span><div class="space-bar" style="width:48px"></div></div>
+      <div class="space-row"><span class="label">3xl</span><span class="spec">72px</span><div class="space-bar" style="width:72px"></div></div>
+      <div class="space-row"><span class="label">4xl</span><span class="spec">128px</span><div class="space-bar" style="width:128px"></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="radius">
+    <h2>Radius</h2>
+    <p class="desc">Near-sharp shape language: 3px on buttons/tags, 8px on floating panels, pills only on filter chips and the WhatsApp FAB. Structural grid cells get no radius at all.</p>
+    <div class="radius-grid">
+      <div class="radius-box" style="border-radius: var(--rounded-none)"><span class="label" style="color:#aaa">none</span><span class="spec" style="color:#aaa">0px — grid cells</span></div>
+      <div class="radius-box" style="border-radius: var(--rounded-sm)"><span class="label" style="color:#aaa">sm</span><span class="spec" style="color:#aaa">3px — buttons, tags</span></div>
+      <div class="radius-box" style="border-radius: var(--rounded-md)"><span class="label" style="color:#aaa">md</span><span class="spec" style="color:#aaa">8px — panels, cards</span></div>
+      <div class="radius-box" style="border-radius: var(--rounded-pill)"><span class="label" style="color:#aaa">pill</span><span class="spec" style="color:#aaa">999px — chips, WA FAB</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="elevation">
+    <h2>Elevation &amp; Depth</h2>
+    <p class="desc">Depth comes from surface steps and hairline borders, not shadows. Shadows are reserved for floating set-pieces (schedule panel, photo stacks, FAB).</p>
+    <div class="elev-grid">
+      <div class="elev-card" style="border: 1px solid var(--line);"><span class="label">border only</span><br /><span class="spec">1px line — default separation</span></div>
+      <div class="elev-card" style="box-shadow: var(--shadow-soft);"><span class="label">shadow-soft</span><br /><span class="spec">0 20px 60px /.08 — floating panels</span></div>
+      <div class="elev-card" style="box-shadow: var(--shadow-hard); border: 1px solid var(--line);"><span class="label">shadow-hard</span><br /><span class="spec">0 30px 80px /.55 — photo stacks</span></div>
+    </div>
+    <div class="elev-dark-stage" style="margin-bottom: var(--space-xl);">
+      <div class="elev-grid" style="margin-bottom: 0;">
+        <div class="elev-card" style="background: var(--black); border: 1px solid var(--edge); color: #fff;"><span class="label" style="color:#999">black #000</span><br /><span class="spec" style="color:#777">base dark surface</span></div>
+        <div class="elev-card" style="background: var(--panel); color:#fff;"><span class="label" style="color:#999">panel #131313</span><br /><span class="spec" style="color:#777">raised dark step</span></div>
+        <div class="elev-card" style="background: var(--panel-2); border: 1px solid var(--edge); color: #fff;"><span class="label" style="color:#999">panel-2 + edge border</span><br /><span class="spec" style="color:#777">card / flow panel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="components">
+    <h2>Components</h2>
+    <p class="desc">Every component rendered live with its variants and states. Hover states that can't be triggered statically are shown pre-applied and labeled.</p>
+
+    <div class="stage dark">
+      <h3>Buttons</h3>
+      <p class="desc">50px tall, Oswald uppercase, radius sm, shine sweep + 2px lift on hover. Primary is black-on-white — one per view.</p>
+      <div class="row">
+        <div class="demo"><button class="button button-primary">Reservar demo →</button><span class="label" style="color:#888">button-primary</span></div>
+        <div class="demo"><button class="button button-primary is-hover">Reservar demo →</button><span class="label" style="color:#888">button-primary-hover (−2px)</span></div>
+        <div class="demo"><button class="button button-ghost">Ver tarifas</button><span class="label" style="color:#888">button-ghost (dark imagery)</span></div>
+        <div class="demo"><button class="button button-primary" disabled>Enviar</button><span class="label" style="color:#888">disabled (40%)</span></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <h3>Button — outline variant</h3>
+      <p class="desc">Secondary action on light sections: 2px ink border, transparent fill, inverts to ink on hover.</p>
+      <div class="row"><div class="demo"><button class="button button-outline">Solicitar disponibilidad</button><span class="label">button-outline</span></div></div>
+    </div>
+
+    <div class="stage">
+      <h3>Filter chips</h3>
+      <p class="desc">Pill-shaped uppercase filters; active chip fills ink.</p>
+      <div class="row" style="align-items: center;">
+        <button class="filter-chip is-active">Todo</button>
+        <button class="filter-chip">Prime</button>
+        <button class="filter-chip">Core</button>
+        <button class="filter-chip">Flow</button>
+        <span class="label">chip / chip-active</span>
+      </div>
+    </div>
+
+    <div class="stage" style="padding-left: 0; padding-right: 0; background: var(--paper-raised);">
+      <h3 style="padding: 0 var(--space-xl);">Feature cards</h3>
+      <p class="desc" style="padding: 0 var(--space-xl);">card-feature — grid cells sharing hairline borders, no radius, no shadow. Numbered label, icon, uppercase h3, muted copy.</p>
+      <div class="feature-grid-demo">
+        <div class="feature-card"><span class="card-num">01</span><h4>Rooms equipados</h4><p>Espacios compactos, intensos y adaptables.</p></div>
+        <div class="feature-card"><span class="card-num">02</span><h4>Reserva por hora</h4><p>Tarifas simples por franja horaria.</p></div>
+        <div class="feature-card"><span class="card-num">03</span><h4>Clase propia</h4><p>El entrenador define formato, cupos y precio.</p></div>
+      </div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Bento gallery</h3>
+      <p class="desc">gallery-figure — full-color neon room photos (filter: contrast(1.04) saturate(1.08) brightness(0.92)) in a bento grid with span-2 / row-2 figures, uppercase caption over a bottom gradient. Placeholders shown here; live photos keep their blue-neon color.</p>
+      <div class="gallery-demo">
+        <figure class="g-big"><div class="g-fill"></div><figcaption>Zona funcional</figcaption></figure>
+        <figure><div class="g-fill"></div><figcaption>Turf</figcaption></figure>
+        <figure><div class="g-fill"></div><figcaption>Peso libre</figcaption></figure>
+        <figure class="g-wide"><div class="g-fill"></div><figcaption>Material completo</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="stage">
+      <h3>Pricing cards</h3>
+      <p class="desc">card-price / card-price-featured — featured inverts to ink, lifts −22px, wears a 14px white top bar. Anton amounts.</p>
+      <div class="pricing-demo" style="padding-top: 22px;">
+        <div class="price-card"><p class="plan">Horas Prime</p><p class="amount">80 mil</p><ul><li>Mayor demanda</li><li>Dias festivos</li></ul></div>
+        <div class="price-card featured"><p class="plan">Horas Core</p><p class="amount">70 mil</p><ul><li>8:00 AM a 5:00 PM</li><li>Recurrencia</li></ul></div>
+        <div class="price-card"><p class="plan">Horas Flow</p><p class="amount">50 mil</p><ul><li>Horarios valle</li><li>Pruebas de formato</li></ul></div>
+      </div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Flow card</h3>
+      <p class="desc">card-flow — panel card (#131313, edge border, radius md) with a large ghosted Anton number; lifts on hover.</p>
+      <div class="row"><div class="flow-card"><span class="num">01</span><h4>Entrenador</h4><p>Registra perfil, paga el room y publica una clase.</p></div></div>
+    </div>
+
+    <div class="stage">
+      <h3>Schedule cells</h3>
+      <p class="desc">The three rate tiers encoded by value: prime = white/black, core = gray/white, flow = ink/white. Filtering dims others to 18% and rings the selected tier.</p>
+      <table class="schedule-demo">
+        <thead><tr><th>Hora</th><th>Lun</th><th>Mar</th><th>Mie</th></tr></thead>
+        <tbody>
+          <tr><th>6:00</th><td class="cell-prime">Prime</td><td class="cell-prime">Prime</td><td class="cell-core">Core</td></tr>
+          <tr><th>12:00</th><td class="cell-flow">Flow</td><td class="cell-flow">Flow</td><td class="cell-flow">Flow</td></tr>
+          <tr><th>18:00</th><td class="cell-core cell-selected">Core ✓</td><td class="cell-prime cell-dim">Prime</td><td class="cell-flow cell-dim">Flow</td></tr>
+        </tbody>
+      </table>
+      <div class="legend-demo"><span><b class="dot prime"></b>Prime</span><span><b class="dot core"></b>Core</span><span><b class="dot flow"></b>Flow</span></div>
+      <p class="spec" style="margin: 10px 0 0;">Last row shows filtering: selected cell ringed, non-matching cells at 18% opacity.</p>
+    </div>
+
+    <div class="stage dark" style="padding-left:0;padding-right:0;">
+      <h3 style="padding:0 var(--space-xl);">Marquee ticker</h3>
+      <p class="desc" style="padding:0 var(--space-xl);">A seamless CSS ticker of poster words separating the hero from the metric band; pauses on hover.</p>
+      <div class="marquee-demo"><div class="track">Se busca entrenadores <b>·</b> Training Room <b>·</b> Reserva por hora <b>·</b> Cucuta <b>·</b> Tu clase tu marca <b>·</b></div></div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Hours cards</h3>
+      <p class="desc">hours-card — operating hours in a 3-up grid: #131313 panel with edge border, 5px white top bar, Oswald day heading, Anton time.</p>
+      <div class="row">
+        <div style="padding: 34px; background: var(--panel); border: 1px solid var(--edge); border-top: 5px solid var(--white); max-width: 300px;">
+          <h4 style="margin: 0 0 10px; font-family: var(--font-display); font-size: 26px; font-weight:600; line-height: 1.05; text-transform: uppercase;">Lunes a viernes</h4>
+          <strong style="display: block; font-family: var(--font-poster); font-weight:400; font-size: 38px; line-height: 1; text-transform: uppercase;">6:00 AM – 10:00 PM</strong>
+          <p style="margin: 12px 0 0; color: rgba(255,255,255,0.62); font-weight: 500; font-size: 14px;">Franjas Prime, Core y Flow disponibles.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Recruit band</h3>
+      <p class="desc">recruit-band — a faithful reproduction of the source poster: chrome kicker, white Anton subject line, slash-framed divider, down arrow, one WhatsApp button.</p>
+      <div style="text-align:center; padding: 20px 0;">
+        <span class="chrome" style="font-family:var(--font-poster); font-size:64px; text-transform:uppercase; display:block; transform:skewX(-7deg);">Se busca</span>
+        <div style="font-family:var(--font-poster); font-size:28px; text-transform:uppercase; margin-top:10px;">Entrenadores o preparadores fisicos</div>
+        <div style="margin:18px 0 8px; color:rgba(255,255,255,0.55); font-family:var(--font-display); font-size:13px; font-weight:600; letter-spacing:0.24em; text-transform:uppercase;"><span class="slash" style="color:rgba(255,255,255,0.5)"></span> Escribenos para mas informacion <span class="slash" style="color:rgba(255,255,255,0.5)"></span></div>
+        <div style="font-size:22px; color:rgba(255,255,255,0.6);">↓</div>
+        <button class="button button-primary" style="margin-top:14px;">Quiero mi room</button>
+      </div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Contact panel + WhatsApp FAB</h3>
+      <p class="desc">contact-panel — the conversion unit on every page: blurred translucent glass panel over a grayscale sign photo, Oswald h3, one white WhatsApp button (56px), support-hours note. wa-fab — 58px white circle fixed bottom-right (shown inline).</p>
+      <div class="row" style="align-items: center;">
+        <div style="display: grid; gap: 18px; padding: 36px; background: rgba(16,16,16,0.72); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--rounded-md); max-width: 380px;">
+          <h4 style="margin: 0; font-family: var(--font-display); font-size: 28px; font-weight:600; line-height: 1.05; text-transform: uppercase;">Reserva tu room por WhatsApp</h4>
+          <p style="margin: 0; color: rgba(255,255,255,0.7); font-weight: 500; font-size: 14px;">Respuesta directa del equipo BiiO.</p>
+          <button class="button button-primary" style="min-height: 56px; font-size: 16px;">Escribenos por WhatsApp</button>
+          <p style="margin: 0; color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500;">Atencion por WhatsApp: 7:00 AM – 10:00 PM</p>
+        </div>
+        <div class="demo">
+          <span style="display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; background: var(--white); color: var(--black); border-radius: var(--rounded-pill); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width: 30px; height: 30px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </span>
+          <span class="label" style="color:#888">wa-fab (58px, fixed bottom-right)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Location + map</h3>
+      <p class="desc">location-note — a bordered disambiguation callout; map-frame — an embedded Google Map (output=embed, no API key) CSS-filtered into a dark monochrome map, followed by a location-strip photo. Static placeholders shown here.</p>
+      <div class="row" style="align-items: stretch;">
+        <div style="max-width: 380px; display:grid; gap:16px; align-content:start;">
+          <div style="display:flex; gap:12px; align-items:flex-start; padding:16px 18px; background:rgba(255,255,255,0.05); border:1px solid var(--edge-hi); border-left:3px solid var(--white); border-radius:var(--rounded-sm);">
+            <span style="flex:none;color:#fff;font-weight:800;">ⓘ</span>
+            <p style="margin:0; color:rgba(255,255,255,0.84); font-size:14px; font-weight:500;">Para que no haya confusión: el room <b style="color:#fff;">no</b> está dentro del edificio. Está <b style="color:#fff;">dentro del parqueadero de enfrente</b>.</p>
+          </div>
+          <span class="label" style="color:#888;">location-note (disambiguation callout)</span>
+        </div>
+        <div style="flex:1; min-width:240px; display:grid; gap:8px;">
+          <div style="aspect-ratio:4/3; border:1px solid var(--edge-hi); border-radius:var(--rounded-md); background:repeating-linear-gradient(0deg,#0f0f0f 0 22px,#151515 22px 24px), repeating-linear-gradient(90deg,#0f0f0f 0 22px,#151515 22px 24px); position:relative;"><span style="position:absolute;top:44%;left:46%;width:14px;height:14px;background:#fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);"></span></div>
+          <span class="label" style="color:#888;">map-frame (dark monochrome map · lightens on hover)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Page hero</h3>
+      <p class="desc">page-hero — subpage opener: solid black with a corner halftone, slash eyebrow, Anton h1 at clamp(44px, 7vw, 96px), bottom hairline. The landing keeps the full photographic + chrome hero.</p>
+      <div style="padding: 20px 0 10px;">
+        <p style="margin: 0 0 12px;"><span class="slash" style="color:rgba(255,255,255,0.5)"></span> <span class="sp-eyebrow" style="color:#fff;">Tarifas y horarios</span></p>
+        <div style="font-family: var(--font-poster); font-size: 52px; font-weight: 400; line-height: 0.9; text-transform: uppercase;">Reserva el bloque que encaja con tu demanda.</div>
+      </div>
+    </div>
+
+    <div class="stage dark">
+      <h3>Navigation links</h3>
+      <p class="desc">Oswald uppercase at white 68%; hover/focus turns white with an animated underline that stays filled on the current page (is-current).</p>
+      <div class="nav-demo">
+        <a href="#components" class="is-hover">Inicio ← is-current</a>
+        <a href="#components">Rooms</a>
+        <a href="#components" class="is-hover">Tarifas ← hover</a>
+        <a href="#components">Plataforma</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="motion">
+    <h2>Motion</h2>
+    <p class="desc">Motion is a first-class part of the brand and always progressive-enhancement-safe: hidden-until-revealed states are gated behind the <code>.js</code> class, so no-JS visitors see everything. All motion is disabled under <code>prefers-reduced-motion</code>.</p>
+    <div class="dd-grid">
+      <div class="dd-col">
+        <h3>Behaviors</h3>
+        <ul style="list-style: disc; padding-left: 20px;">
+          <li><b>Ambient light</b> — cool-blue/white glows drift slowly (19–29s) over dark surfaces; a diagonal light-sweep crosses the hero every 11s. CSS-only.</li>
+          <li><b>Scroll-reveal</b> — <code>[data-reveal]</code> fades + rises 28px on entry; <code>data-delay="1..4"</code> staggers siblings.</li>
+          <li><b>Count-up</b> — <code>[data-count]</code> stat numbers animate from 0.</li>
+          <li><b>Marquee</b> — seamless poster-word ticker, pauses on hover.</li>
+          <li><b>Header</b> — solidifies (blur + border + shrink) after 40px scroll.</li>
+          <li><b>Hero parallax</b> — background image drifts on scroll.</li>
+          <li><b>Buttons</b> — 2px lift + diagonal shine sweep on hover.</li>
+          <li><b>Gallery</b> — images zoom 1.07 and brighten on hover.</li>
+          <li><b>WhatsApp FAB</b> — pulsing ring.</li>
+        </ul>
+      </div>
+      <div class="dd-col">
+        <h3>Rules</h3>
+        <ul style="list-style: disc; padding-left: 20px;">
+          <li>Reveal must be additive over a fully-visible baseline — never hide content permanently.</li>
+          <li>Gate all hidden states behind <code>.js</code> (set by an inline head script).</li>
+          <li>Honor <code>prefers-reduced-motion: reduce</code> — disable every animation and transition.</li>
+          <li>Keep motion sober: short durations, ease-out, no bounce or spin on structural elements.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="dos-donts" style="border-bottom: 0;">
+    <h2>Do's and Don'ts</h2>
+    <p class="desc">Enforceable rules that keep the system from drifting toward wellness-brand softness, gym-template clutter, or any hint of color.</p>
+    <div class="dd-grid">
+      <div class="dd-col dd-do">
+        <h3>✓ Do</h3>
+        <ul>
+          <li>Keep UI, type, and components strictly grayscale — emphasis via white-on-black contrast and chrome, never hue.</li>
+          <li>Let color live only in the full-color room photos and the cool-blue ambient glow that echoes them.</li>
+          <li>Set headlines/prices/stats in Anton 400 uppercase; nav/buttons/eyebrows/labels in Oswald 600 uppercase.</li>
+          <li>Reserve chrome type for dark surfaces and for one emphasis word or the poster kicker.</li>
+          <li>Distribute ambient light across dark set-pieces; keep light sections clean and unlit for rhythm.</li>
+          <li>Separate grid cells with shared 1px hairlines so rows read as one band.</li>
+          <li>Gate reveals behind .js and honor prefers-reduced-motion.</li>
+        </ul>
+      </div>
+      <div class="dd-col dd-dont">
+        <h3>✗ Don't</h3>
+        <ul>
+          <li>Don't put color into UI chrome — no colored text, buttons, borders, chips, or fills. Blue is light-only glow; chrome and black-fade are the only gradients.</li>
+          <li>Don't desaturate or duotone the photos — keep them full-color neon.</li>
+          <li>Don't crank the ambient glow — keep it low-opacity, blurred, slow, and behind content.</li>
+          <li>Don't put chrome text on white/light surfaces — the light bands of the gradient disappear.</li>
+          <li>Don't round structural grid cells; radius is for buttons (3px), floating panels (8px), and pills.</li>
+          <li>Don't set body paragraphs in Anton/Oswald or in uppercase — condensed uppercase is display-only.</li>
+          <li>Don't let motion hide content permanently — reveal is additive over a visible baseline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
